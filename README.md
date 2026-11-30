@@ -83,6 +83,22 @@ npx playwright install chromium
 시각 테스트는 폰트에 따라 결과가 달라지므로 CI와 같은 Playwright Docker 이미지에서 실행합니다(Docker 필요).
 부품 모습을 의도적으로 바꿨다면 `npm run test:visual:docker -- --update`로 기준 이미지를 갱신하고 함께 커밋합니다.
 
+## 릴리스
+
+버전과 변경 기록은 [Changesets](https://changesets.dev)로 관리합니다. 배포되는 결과가 달라지는 변경에는 `npm run changeset`으로 `.changeset/*.md` 파일을 만들어 함께 커밋합니다. `package.json`의 `version`은 직접 고치지 않습니다.
+
+`main`에 push하면 `.github/workflows/release.yml`이 다음 순서로 동작합니다.
+
+1. `.changeset/`에 변경 파일이 있으면 `version`과 `CHANGELOG.md`를 갱신하는 PR을 만들거나 갱신합니다.
+2. 그 PR이 머지되면 unit, 패키지, 번들 테스트를 통과한 뒤 npm에 배포하고 git 태그와 GitHub Release를 만듭니다. 시각 회귀 테스트는 `ci.yml`에서 실행하며 배포를 막지 않습니다.
+
+이 workflow는 `wokwi/wokwi-elements`에서만 실행되고 fork에서는 건너뜁니다. 원본 저장소에서 처음 사용하기 전에 다음 설정이 필요합니다.
+
+- npmjs.com의 `@wokwi/elements` 설정에서 [trusted publisher](https://docs.npmjs.com/trusted-publishers)를 추가합니다. Organization은 `wokwi`, Repository는 `wokwi-elements`, Workflow filename은 `release.yml`입니다. Environment name은 비워 둡니다.
+- 같은 화면의 Allowed actions에서 `npm publish`를 허용합니다. **2026-09-03 이후에 만든 설정은 `npm stage publish`만 기본 허용하므로, 이 항목을 빠뜨리면 배포가 실패합니다.**
+- 새 trusted publisher 설정은 2일 안에 첫 배포에 성공하지 않으면 만료됩니다. 배포하기 직전에 설정합니다.
+- GitHub의 Settings > Actions > General에서 "Allow GitHub Actions to create and approve pull requests"를 켭니다.
+
 ## Creating a new element
 
 The easiest way to create a new element is to run the generator:

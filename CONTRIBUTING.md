@@ -34,6 +34,12 @@ This will open a local dev server at http://localhost:6006, where you
 can interact with your new element and see any changes live, similar to
 https://elements.wokwi.com.
 
+## Changesets
+
+If your change affects the published package, run `npm run changeset` and commit
+the generated `.changeset/*.md` file with your change. Do not edit the `version`
+field in `package.json` by hand.
+
 ## Element Guidelines
 
 Please make sure to follow these guidelines when working on your new element:
