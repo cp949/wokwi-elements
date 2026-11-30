@@ -1,6 +1,6 @@
 // 시각 회귀 테스트를 Playwright 공식 Docker 이미지에서 실행한다.
 // 로컬 폰트와 무관하게 CI와 같은 기준 이미지를 만들고 비교하기 위해서다.
-// 추가 인자는 vitest에 그대로 넘긴다. 예: npm run test:visual:docker -- --update
+// 추가 인자는 vitest에 그대로 넘긴다. 예: pnpm run test:visual:docker --update
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -31,8 +31,8 @@ const result = spawnSync(
     '-w',
     '/work',
     image,
-    'npx',
-    'vitest',
+    // 이미지에는 pnpm이 없으므로 설치된 실행 파일을 직접 부른다.
+    'node_modules/.bin/vitest',
     'run',
     '--project',
     'visual',

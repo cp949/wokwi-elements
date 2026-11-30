@@ -2,6 +2,7 @@
 .history
 .idea
 node_modules
+.pnpm-store
 dist
 build
 *.log
@@ -10,3 +11,6 @@ custom-elements.json
 .DS_Store
 renders/*.png
 .vitest
+
+# 작업 문서(설계·계획)는 추적하지 않는다.
+_works/
