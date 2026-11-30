@@ -1,104 +1,59 @@
+// 배포용 IIFE 번들(dist/wokwi-elements.bundle.min.js)을 실제 Chromium에서 불러와 확인한다.
+// 부품 동작은 src/*.spec.ts에서 소스 기준으로 검사하고, 여기서는 번들 산출물만 본다.
 import assert from 'node:assert/strict';
-import { after, afterEach, before, beforeEach, test } from 'node:test';
+import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import * as esm from '@wokwi/elements';
 
 const bundlePath = fileURLToPath(new URL('../dist/wokwi-elements.bundle.min.js', import.meta.url));
+// Node에는 HTMLElement 전역이 없으므로 Lit 요소의 정적 필드로 부품 클래스를 고른다.
+const elementNames = Object.entries(esm)
+  .filter(([, value]) => typeof value === 'function' && value.elementProperties instanceof Map)
+  .map(([name]) => name)
+  .sort();
+
 let browser;
-let page;
 
 before(async () => {
   browser = await chromium.launch();
-});
-
-beforeEach(async () => {
-  page = await browser.newPage();
-  await page.addScriptTag({ path: bundlePath });
-});
-
-afterEach(async () => {
-  await page?.close();
 });
 
 after(async () => {
   await browser?.close();
 });
 
-test('푸시버튼의 마우스와 키보드 조작은 누름과 해제 이벤트를 전달한다', async () => {
-  await page.evaluate(() => {
-    const element = document.createElement('wokwi-pushbutton');
-    window.buttonEvents = [];
-    for (const type of ['button-press', 'button-release']) {
-      element.addEventListener(type, () => window.buttonEvents.push([type, element.pressed]));
-    }
-    document.body.append(element);
-  });
+test('번들은 ESM과 같은 부품 클래스를 모두 wokwi- 태그로 등록한다', async () => {
+  const page = await browser.newPage();
+  await page.addScriptTag({ path: bundlePath });
 
-  const button = page.getByRole('button');
-  await button.click();
-  await button.press('Space');
+  const registered = await page.evaluate(() =>
+    Object.entries(window.elements)
+      .filter(([, value]) => typeof value === 'function' && value.elementProperties instanceof Map)
+      .map(([name, value]) => [name, customElements.getName(value)])
+      .sort(([a], [b]) => (a < b ? -1 : 1)),
+  );
 
-  assert.deepEqual(await page.evaluate(() => window.buttonEvents), [
-    ['button-press', true],
-    ['button-release', false],
-    ['button-press', true],
-    ['button-release', false],
-  ]);
+  assert.deepEqual(
+    registered.map(([name]) => name),
+    elementNames,
+  );
+  for (const [name, tag] of registered) {
+    assert.match(tag ?? '', /^wokwi-/, name);
+  }
+  await page.close();
 });
 
-test('LED를 뒤집으면 양극과 음극 좌표가 바뀌고 핀 변경 이벤트가 발생한다', async () => {
-  const result = await page.evaluate(async () => {
-    const element = document.createElement('wokwi-led');
-    document.body.append(element);
-    await element.updateComplete;
+test('번들로 등록한 LED는 Shadow DOM에 SVG를 렌더링한다', async () => {
+  const page = await browser.newPage();
+  await page.setContent('<wokwi-led color="red" value></wokwi-led>');
+  await page.addScriptTag({ path: bundlePath });
 
-    const before = element.pinInfo.map(({ name, x }) => [name, x]);
-    let changes = 0;
-    element.addEventListener('pininfo-change', () => changes++);
-    element.flip = true;
-    await element.updateComplete;
-    return { before, after: element.pinInfo.map(({ name, x }) => [name, x]), changes };
+  const hasSvg = await page.evaluate(async () => {
+    const led = document.querySelector('wokwi-led');
+    await led.updateComplete;
+    return led.shadowRoot.querySelector('svg') !== null;
   });
-
-  assert.deepEqual(result, {
-    before: [
-      ['A', 25],
-      ['C', 15],
-    ],
-    after: [
-      ['A', 15],
-      ['C', 25],
-    ],
-    changes: 1,
-  });
-});
-
-test('SSD1306의 redraw는 기존 ImageData에 변경한 픽셀을 캔버스에 반영한다', async () => {
-  const pixel = await page.evaluate(async () => {
-    const element = document.createElement('wokwi-ssd1306');
-    document.body.append(element);
-    await element.updateComplete;
-
-    element.imageData.data.set([255, 255, 255, 255]);
-    element.redraw();
-
-    const ctx = element.shadowRoot.querySelector('canvas').getContext('2d');
-    return Array.from(ctx.getImageData(0, 0, 1, 1).data);
-  });
-
-  assert.deepEqual(pixel, [255, 255, 255, 255]);
-});
-
-test('가변저항은 이름이 있는 슬라이더 하나를 제공하고 방향키로 값을 조작한다', async () => {
-  await page.setContent('<wokwi-potentiometer></wokwi-potentiometer>');
-
-  const slider = page.getByRole('slider');
-  await slider.first().waitFor();
-  assert.equal(await slider.count(), 1);
-
-  const potentiometer = page.getByRole('slider', { name: 'Potentiometer' });
-  assert.equal(await potentiometer.count(), 1);
-  await potentiometer.press('ArrowRight');
-  assert.equal(await potentiometer.inputValue(), '1');
-  assert.equal(await page.locator('wokwi-potentiometer').evaluate((element) => element.value), 1);
+  assert.equal(hasSvg, true);
+  await page.close();
 });

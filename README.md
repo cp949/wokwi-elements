@@ -7,7 +7,7 @@ Web Components for Arduino and various electronic parts.
 
 Check out [the component catalog](https://elements.wokwi.com).
 
-Note: these elements only provide the presentation and display of the represented hardware. They do not provide the functional simulation code of the hardware. That is dependant on the application (simulator) that you wish to use these with, and thus up to you to create. 
+Note: these elements only provide the presentation and display of the represented hardware. They do not provide the functional simulation code of the hardware. That is dependant on the application (simulator) that you wish to use these with, and thus up to you to create.
 
 ## Using Wokwi Elements
 
@@ -65,14 +65,23 @@ This will open a local dev server at http://localhost:6006, where you
 can interact with the elements and see your changes live, similar to
 https://elements.wokwi.com.
 
-패키지 진입점을 검사하고, Chromium에서 배포용 번들의 입력과 화면 갱신을 확인할 수 있습니다.
+## Tests
+
+테스트는 Chromium에서 실행합니다. 처음 한 번 브라우저를 설치합니다.
 
 ```sh
-npm run build
-npm run test:package
 npx playwright install chromium
-npm run test:browser
 ```
+
+| 명령                                    | 검사 내용                                                                         |
+| --------------------------------------- | --------------------------------------------------------------------------------- |
+| `npm test`                              | 모든 공개 부품의 렌더링·핀 정보, 주요 부품의 마우스·키보드 조작 (`src/*.spec.ts`) |
+| `npm run test:visual:docker`            | 부품 기본 모습을 기준 이미지(`src/__screenshots__`)와 비교                        |
+| `npm run build && npm run test:package` | 패키지 진입점, publint, 타입 해석(attw)                                           |
+| `npm run build && npm run test:browser` | 배포용 IIFE 번들의 부품 등록과 렌더링                                             |
+
+시각 테스트는 폰트에 따라 결과가 달라지므로 CI와 같은 Playwright Docker 이미지에서 실행합니다(Docker 필요).
+부품 모습을 의도적으로 바꿨다면 `npm run test:visual:docker -- --update`로 기준 이미지를 갱신하고 함께 커밋합니다.
 
 ## Creating a new element
 
@@ -106,8 +115,8 @@ stories.
 
 ### Blog posts
 
-* [Recreating The Arduino Pushbutton Using SVG And &lt;lit-element&gt;](https://www.smashingmagazine.com/2020/01/recreating-arduino-pushbutton-svg/) 
-* [Turning Arduino OLED Display into a Web Component](https://blog.wokwi.com/making-an-arduino-ssd1306-lit-element/)
+- [Recreating The Arduino Pushbutton Using SVG And &lt;lit-element&gt;](https://www.smashingmagazine.com/2020/01/recreating-arduino-pushbutton-svg/)
+- [Turning Arduino OLED Display into a Web Component](https://blog.wokwi.com/making-an-arduino-ssd1306-lit-element/)
 
 ## License
 

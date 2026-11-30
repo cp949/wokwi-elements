@@ -15,9 +15,6 @@ jobs:
       matrix:
         node-version: [22, 24, 26]
 
-    env:
-      SAVE_PNG_PATH: ${{ github.workspace }}/renders
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -37,6 +34,9 @@ jobs:
       - name: Check TypeScript types
         run: npm run typecheck
 
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+
       - name: Run tests
         run: npm run test
 
@@ -46,12 +46,7 @@ jobs:
       - name: Test package entry points
         run: npm run test:package
 
-      - name: Install Chromium for browser tests
-        if: matrix.node-version == 24
-        run: npx playwright install --with-deps chromium
-
-      - name: Run browser tests
-        if: matrix.node-version == 24
+      - name: Run bundle browser tests
         run: npm run test:browser
 
       - name: Build Storybook
@@ -64,9 +59,27 @@ jobs:
           name: storybook-build
           path: storybook-static/
 
-      - name: Upload element renders
+  visual:
+    runs-on: ubuntu-24.04
+    # 기준 이미지와 같은 폰트로 비교하기 위해 Playwright 공식 이미지에서 실행한다.
+    # 태그는 package-lock.json의 playwright 버전과 같아야 한다(scripts/test-visual-docker.mjs와 동일 규칙).
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run visual regression tests
+        run: npm run test:visual
+
+      - name: Upload screenshot diffs
         uses: actions/upload-artifact@v7
-        if: matrix.node-version == 24
+        if: failure()
         with:
-          name: element-renders
-          path: renders/
+          name: visual-diffs
+          path: .vitest/attachments/
