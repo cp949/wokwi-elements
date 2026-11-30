@@ -1,0 +1,77 @@
+{
+  "name": "@cp949/wokwi-elements",
+  "version": "1.9.2",
+  "type": "module",
+  "main": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "customElements": "./dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "default": "./dist/esm/index.js"
+    },
+    "./components/utils/*": null,
+    "./components/*": {
+      "types": "./dist/esm/*-element.d.ts",
+      "default": "./dist/esm/*-element.js"
+    },
+    "./dist/esm": {
+      "types": "./dist/esm/index.d.ts",
+      "default": "./dist/esm/index.js"
+    },
+    "./dist/esm/*.d.ts": "./dist/esm/*.d.ts",
+    "./dist/esm/*.js": {
+      "types": "./dist/esm/*.d.ts",
+      "default": "./dist/esm/*.js"
+    },
+    "./dist/esm/*": {
+      "types": "./dist/esm/*.d.ts",
+      "default": "./dist/esm/*.js"
+    },
+    "./package.json": "./package.json",
+    "./custom-elements.json": "./dist/custom-elements.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cp949/wokwi-elements.git",
+    "directory": "packages/wokwi-elements"
+  },
+  "author": "jjfive",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@types/node": "^22.20.7",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.65.1",
+    "publint": "^0.3.25",
+    "typescript": "7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@types/react": ">=19",
+    "lit": "^3.0.0"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && vite build --config vite.lib.config.mjs && cem analyze --outdir dist",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "test:visual": "vitest run --project visual",
+    "test:visual:docker": "node scripts/test-visual-docker.mjs",
+    "test:browser": "node --test tests/browser.mjs",
+    "test:package": "node --test tests/package.mjs && tsc --ignoreConfig --noEmit --strict --target es2022 --module nodenext --jsx react-jsx --types node tests/package-types.mts tests/react-types.tsx && publint --strict && attw --pack . --profile esm-only",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm run build",
+    "new-element": "node scripts/new-element.mjs"
+  }
+}

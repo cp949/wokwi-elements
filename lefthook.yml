@@ -3,7 +3,9 @@ pre-commit:
   piped: true
   jobs:
     - name: oxlint
-      glob: 'src/*.ts'
+      glob:
+        - 'packages/wokwi-elements/src/*.ts'
+        - 'apps/storybook/stories/*.ts'
       run: pnpm exec oxlint --fix {staged_files}
       stage_fixed: true
     - name: oxfmt

@@ -184,44 +184,16 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@types/react':
-        specifier: '>=19'
-        version: 19.3.3
-      lit:
-        specifier: ^3.0.0
-        version: 3.3.3
     devDependencies:
-      '@arethetypeswrong/cli':
-        specifier: ^0.18.5
-        version: 0.18.5
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.1.0
-      '@custom-elements-manifest/analyzer':
-        specifier: ^0.11.0
-        version: 0.11.0
-      '@storybook/addon-docs':
-        specifier: 10.6.9
-        version: 10.6.9(@types/react@19.3.3)(storybook@10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
-      '@storybook/web-components':
-        specifier: 10.6.9
-        version: 10.6.9(lit@3.3.3)(storybook@10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
-      '@storybook/web-components-vite':
-        specifier: 10.6.9
-        version: 10.6.9(lit@3.3.3)(storybook@10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.1)(yaml@2.9.1))
-      '@types/node':
-        specifier: ^22.20.7
-        version: 22.20.7
-      '@vitest/browser-playwright':
-        specifier: ^5.1.2
-        version: 5.1.2(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.1)(yaml@2.9.1))(vitest@5.1.2)
       eslint-plugin-lit:
         specifier: ^2.3.1
         version: 2.3.1(eslint@10.16.0(supports-color@7.2.0))
       eslint-plugin-storybook:
         specifier: ^10.6.9
-        version: 10.6.9(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)
+        version: 10.6.9(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.6.1-rc)
       eslint-plugin-wc:
         specifier: ^3.1.0
         version: 3.1.0(eslint@10.16.0(supports-color@7.2.0))
@@ -234,15 +206,65 @@ importers:
       oxlint:
         specifier: 1.96.0
         version: 1.96.0
+      storybook:
+        specifier: 10.6.9
+        version: 10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      turbo:
+        specifier: 2.11.13
+        version: 2.11.13
+
+  apps/storybook:
+    dependencies:
+      '@cp949/wokwi-elements':
+        specifier: workspace:*
+        version: link:../../packages/wokwi-elements
+      lit:
+        specifier: ^3.0.0
+        version: 3.3.3
+    devDependencies:
+      '@storybook/addon-docs':
+        specifier: 10.6.9
+        version: 10.6.9(@types/react@19.3.3)(storybook@10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
+      '@storybook/web-components':
+        specifier: 10.6.9
+        version: 10.6.9(lit@3.3.3)(storybook@10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
+      '@storybook/web-components-vite':
+        specifier: 10.6.9
+        version: 10.6.9(lit@3.3.3)(storybook@10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.1)(yaml@2.9.1))
+      storybook:
+        specifier: 10.6.9
+        version: 10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      vite:
+        specifier: ^8.3.5
+        version: 8.4.0(@types/node@22.20.7)(esbuild@0.28.1)(yaml@2.9.1)
+
+  packages/wokwi-elements:
+    dependencies:
+      '@types/react':
+        specifier: '>=19'
+        version: 19.3.3
+      lit:
+        specifier: ^3.0.0
+        version: 3.3.3
+    devDependencies:
+      '@arethetypeswrong/cli':
+        specifier: ^0.18.5
+        version: 0.18.5
+      '@custom-elements-manifest/analyzer':
+        specifier: ^0.11.0
+        version: 0.11.0
+      '@types/node':
+        specifier: ^22.20.7
+        version: 22.20.7
+      '@vitest/browser-playwright':
+        specifier: ^5.1.2
+        version: 5.1.2(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.1)(yaml@2.9.1))(vitest@5.1.2)
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
-      storybook:
-        specifier: 10.6.9
-        version: 10.6.9(@types/react@19.3.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1341,6 +1363,36 @@ packages:
     engines: {node: '>=12', npm: '>=6'}
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
+
+  '@turbo/darwin-64@2.11.13':
+    resolution: {integrity: sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@turbo/darwin-arm64@2.11.13':
+    resolution: {integrity: sha512-YFJPayVNlhSPRIZSeERiZYGKKqPs6N6qGhim8J3GtBdv5ZjUNF1ixfnAAyCVTqFEnMSkn1W7F0Y07kca8EjWsg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@turbo/linux-64@2.11.13':
+    resolution: {integrity: sha512-R5RIQflV4ffBDNuUwjmtmzIr6Y2UeyeeHTtultYF7cnFn3tG1RZ4GRBlpjUhHB6JxuR7l1B450hlbzdtlD3ghg==}
+    cpu: [x64]
+    os: [android, linux]
+
+  '@turbo/linux-arm64@2.11.13':
+    resolution: {integrity: sha512-AwV8pVO/cH/lwx1B7SGfzUA/3e6vmPaygFp9NOSRESs6t3Wr63zrBuXlluDogAOIxIMlHDB2ZbBueDsBnQxh2Q==}
+    cpu: [arm64]
+    os: [android, linux]
+
+  '@turbo/windows-64@2.11.13':
+    resolution: {integrity: sha512-PGXYTaFaN3FZloe4RffNGJmfB+TIWlqQgKK1PVyKwPN+PUzxGa+byxHBWFHredMaVbnUc6L/F6/QR4iHyM/wug==}
+    cpu: [x64]
+    os: [win32]
+
+  '@turbo/windows-arm64@2.11.13':
+    resolution: {integrity: sha512-YdRHWstBUHWt/eChOEM4f9LT0dPiWK5SNgtV77bLCr3JNke9M5E7metqelNYj+tXe36dH0BZrk2CMnFlWqHKng==}
+    cpu: [arm64]
+    os: [win32]
 
   '@tybys/wasm-util@0.10.2':
     resolution: {integrity: sha512-RoBvJ2X0wuKlWFIjrwffGw1IqZHKQqzIchKaadZZfnNpsAYp2mM0h36JtPCjNDAHGgYez/15uMBpfGwchhiMgg==}
@@ -2725,6 +2777,10 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  turbo@2.11.13:
+    resolution: {integrity: sha512-2EZ8StW6tqaj71HGF60oUOmJrPQHidmZ5dcwv2VORofya9JthVrfZhxbzRMx/QxjPwYi754i2h5RFsZSDzpnaQ==}
+    hasBin: true
+
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
@@ -3734,6 +3790,24 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
+  '@turbo/darwin-64@2.11.13':
+    optional: true
+
+  '@turbo/darwin-arm64@2.11.13':
+    optional: true
+
+  '@turbo/linux-64@2.11.13':
+    optional: true
+
+  '@turbo/linux-arm64@2.11.13':
+    optional: true
+
+  '@turbo/windows-64@2.11.13':
+    optional: true
+
+  '@turbo/windows-arm64@2.11.13':
+    optional: true
+
   '@tybys/wasm-util@0.10.2':
     dependencies:
       tslib: 2.9.1
@@ -3765,12 +3839,12 @@ snapshots:
 
   '@types/trusted-types@2.0.7': {}
 
-  '@typescript-eslint/project-service@8.74.0(supports-color@7.2.0)(typescript@7.0.2)':
+  '@typescript-eslint/project-service@8.74.0(supports-color@7.2.0)(typescript@5.6.1-rc)':
     dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.74.0(typescript@7.0.2)
+      '@typescript-eslint/tsconfig-utils': 8.74.0(typescript@5.6.1-rc)
       '@typescript-eslint/types': 8.74.0
       debug: 4.4.3(supports-color@7.2.0)
-      typescript: 7.0.2
+      typescript: 5.6.1-rc
     transitivePeerDependencies:
       - supports-color
 
@@ -3779,35 +3853,35 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
 
-  '@typescript-eslint/tsconfig-utils@8.74.0(typescript@7.0.2)':
+  '@typescript-eslint/tsconfig-utils@8.74.0(typescript@5.6.1-rc)':
     dependencies:
-      typescript: 7.0.2
+      typescript: 5.6.1-rc
 
   '@typescript-eslint/types@8.74.0': {}
 
-  '@typescript-eslint/typescript-estree@8.74.0(supports-color@7.2.0)(typescript@7.0.2)':
+  '@typescript-eslint/typescript-estree@8.74.0(supports-color@7.2.0)(typescript@5.6.1-rc)':
     dependencies:
-      '@typescript-eslint/project-service': 8.74.0(supports-color@7.2.0)(typescript@7.0.2)
-      '@typescript-eslint/tsconfig-utils': 8.74.0(typescript@7.0.2)
+      '@typescript-eslint/project-service': 8.74.0(supports-color@7.2.0)(typescript@5.6.1-rc)
+      '@typescript-eslint/tsconfig-utils': 8.74.0(typescript@5.6.1-rc)
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
       debug: 4.4.3(supports-color@7.2.0)
       minimatch: 11.0.9
       semver: 7.8.6
       tinyglobby: 0.2.17
-      ts-api-utils: 2.5.0(typescript@7.0.2)
-      typescript: 7.0.2
+      ts-api-utils: 2.5.0(typescript@5.6.1-rc)
+      typescript: 5.6.1-rc
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.74.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)':
+  '@typescript-eslint/utils@8.74.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.6.1-rc)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(supports-color@7.2.0))
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/types': 8.74.0
-      '@typescript-eslint/typescript-estree': 8.74.0(supports-color@7.2.0)(typescript@7.0.2)
+      '@typescript-eslint/typescript-estree': 8.74.0(supports-color@7.2.0)(typescript@5.6.1-rc)
       eslint: 10.16.0(supports-color@7.2.0)
-      typescript: 7.0.2
+      typescript: 5.6.1-rc
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -4245,10 +4319,10 @@ snapshots:
       parse5: 8.1.1
       parse5-htmlparser2-tree-adapter: 8.0.2
 
-  eslint-plugin-storybook@10.6.9(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2):
+  eslint-plugin-storybook@10.6.9(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.6.1-rc):
     dependencies:
       '@typescript-eslint/types': 8.74.0
-      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)
+      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.6.1-rc)
       eslint: 10.16.0(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@typescript/native'
@@ -5059,13 +5133,22 @@ snapshots:
 
   totalist@3.0.1: {}
 
-  ts-api-utils@2.5.0(typescript@7.0.2):
+  ts-api-utils@2.5.0(typescript@5.6.1-rc):
     dependencies:
-      typescript: 7.0.2
+      typescript: 5.6.1-rc
 
   ts-dedent@2.2.0: {}
 
   tslib@2.9.1: {}
+
+  turbo@2.11.13:
+    optionalDependencies:
+      '@turbo/darwin-64': 2.11.13
+      '@turbo/darwin-arm64': 2.11.13
+      '@turbo/linux-64': 2.11.13
+      '@turbo/linux-arm64': 2.11.13
+      '@turbo/windows-64': 2.11.13
+      '@turbo/windows-arm64': 2.11.13
 
   type-check@0.4.0:
     dependencies:
