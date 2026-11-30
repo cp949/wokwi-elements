@@ -35,7 +35,7 @@
     "type": "git",
     "url": "git+https://github.com/cp949/wokwi-elements.git"
   },
-  "author": "Uri Shaked <uri@urishaked.com>",
+  "author": "jjfive",
   "license": "MIT",
   "files": [
     "dist"
