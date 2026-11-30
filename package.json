@@ -65,7 +65,7 @@
     "playwright": "^1.65.1",
     "publint": "^0.3.25",
     "storybook": "10.6.9",
-    "typescript": "^5.9.0",
+    "typescript": "7.0.2",
     "vite": "^8.3.5",
     "vitest": "^5.1.2"
   },
@@ -80,7 +80,7 @@
     "test:visual": "vitest run --project visual",
     "test:visual:docker": "node scripts/test-visual-docker.mjs",
     "test:browser": "node --test tests/browser.mjs",
-    "test:package": "node --test tests/package.mjs && tsc --noEmit --strict --target es2022 --module nodenext --jsx react-jsx --types node tests/package-types.mts tests/react-types.tsx && publint --strict && attw --pack . --profile esm-only",
+    "test:package": "node --test tests/package.mjs && tsc --ignoreConfig --noEmit --strict --target es2022 --module nodenext --jsx react-jsx --types node tests/package-types.mts tests/react-types.tsx && publint --strict && attw --pack . --profile esm-only",
     "lint": "oxlint --report-unused-disable-directives src",
     "test:lint": "node --test tests/lint-rules.mjs",
     "format": "oxfmt",
