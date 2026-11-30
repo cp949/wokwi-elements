@@ -6,3 +6,6 @@ export const uno = <wokwi-arduino-uno led13={true} />;
 
 // @ts-expect-error 부품에 없는 속성은 거부한다
 export const unknownProp = <wokwi-led notAProp={1} />;
+
+// @ts-expect-error React 18 이하용 전역 JSX 네임스페이스에는 선언하지 않는다
+export type GlobalJsxLed = JSX.IntrinsicElements['wokwi-led'];

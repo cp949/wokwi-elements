@@ -31,6 +31,10 @@ import '@cp949/wokwi-elements/components/pushbutton';
 CommonJS 코드에서는 `const { LEDElement } = require('@cp949/wokwi-elements')`로 불러옵니다(Node.js의 `require(esm)` 지원).
 원본 1.x의 `dist/cjs` 경로는 없습니다. `@cp949/wokwi-elements` 또는 `@cp949/wokwi-elements/dist/esm/...` 경로를 사용합니다.
 
+React에서 `wokwi-*` JSX 태그를 쓰려면 React 19 이상이 필요합니다.
+React 18.3.1에서는 `value={false}`가 문자열 `"false"`로 전달되어 `wokwi-led`가 켜짐으로 처리하고, `onbutton-press` 핸들러가 호출되지 않습니다.
+React를 쓰지 않는 프로젝트에는 이 조건이 적용되지 않습니다.
+
 `@wokwi/elements`에서 옮길 때는 의존성을 완전히 교체합니다. `wokwi-*` 태그 이름이 같아, 두 패키지를 한 화면에서 함께 불러오면 커스텀 요소 등록이 충돌합니다.
 
 Alternatively, you can load the Wokwi Elements bundle from unpkg's CDN:

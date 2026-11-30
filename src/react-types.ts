@@ -14,15 +14,9 @@ type WokwiIntrinsicElements = {
   >;
 };
 
-// @types/react 19 이상은 React.JSX만 사용한다.
+// 지원 범위는 React 19 이상이다. 18 이하는 커스텀 요소에 값을 문자열 attribute로 넘기므로
+// 전역 JSX 네임스페이스에는 선언하지 않는다.
 declare module 'react' {
-  namespace JSX {
-    interface IntrinsicElements extends WokwiIntrinsicElements {}
-  }
-}
-
-// @types/react 18 이하의 전역 JSX 네임스페이스 호환.
-declare global {
   namespace JSX {
     interface IntrinsicElements extends WokwiIntrinsicElements {}
   }
