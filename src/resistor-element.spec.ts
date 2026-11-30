@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { ResistorElement } from './resistor-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { ResistorElement } from './resistor-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('ResistorElement', () => {
   it('should render to svg', async () => {

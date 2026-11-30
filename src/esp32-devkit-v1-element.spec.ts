@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { ESP32DevkitV1Element } from './esp32-devkit-v1-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { ESP32DevkitV1Element } from './esp32-devkit-v1-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('ESP32DevkitV1Element', () => {
   it('should render to svg', async () => {

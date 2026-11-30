@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { ArduinoMegaElement } from './arduino-mega-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { ArduinoMegaElement } from './arduino-mega-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('ArduinoMegaElement', () => {
   it('should render to svg', async () => {

@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from '.';
+import type { ElementPin } from './pin.js';
 import { mmToPix } from './utils/units.js';
 
 type HandShape = 'arrow' | 'plain' | 'ornate';

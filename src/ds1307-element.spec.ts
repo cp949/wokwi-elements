@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { Ds1307Element } from './ds1307-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { Ds1307Element } from './ds1307-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('Ds1307Element', () => {
   it('should render to svg', async () => {

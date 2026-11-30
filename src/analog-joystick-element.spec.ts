@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { AnalogJoystickElement } from './analog-joystick-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { AnalogJoystickElement } from './analog-joystick-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('AnalogJoystickElement', () => {
   it('should render to svg', async () => {

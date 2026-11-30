@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { DipSwitch8Element } from './dip-switch-8-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { DipSwitch8Element } from './dip-switch-8-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('DipSwitch8Element', () => {
   it('should render to svg', async () => {

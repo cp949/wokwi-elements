@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { SmallSoundSensorElement } from './small-sound-sensor-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { SmallSoundSensorElement } from './small-sound-sensor-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('SmallSoundSensorElement', () => {
   it('should render to svg', async () => {

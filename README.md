@@ -28,12 +28,9 @@ import '@wokwi/elements/components/pushbutton';
 각 경로는 해당 부품과 그 부품이 사용하는 모듈을 불러옵니다.
 클래스가 필요하면 `import { LEDElement } from '@wokwi/elements/components/led'`처럼 가져옵니다.
 
-Node.js에서는 `import { LEDElement } from '@wokwi/elements'`와
-`const { LEDElement } = require('@wokwi/elements')`를 모두 사용할 수 있습니다.
-Node.js에서는 루트 `import`와 `require`, `@wokwi/elements/dist/esm` 하위 경로가 같은 부품 클래스를 공유합니다.
-브라우저 번들러는 ESM 산출물을 사용합니다.
-Node.js에서 파일 경로나 `file:` URL로 ESM 산출물을 직접 불러오면 `exports`를 우회하므로,
-같은 프로세스에서 패키지 루트와 함께 불러올 때 커스텀 요소 등록이 충돌합니다.
+이 패키지는 ESM만 배포하며 Node.js 22.12 이상이 필요합니다.
+CommonJS 코드에서는 `const { LEDElement } = require('@wokwi/elements')`로 불러옵니다(Node.js의 `require(esm)` 지원).
+1.x의 `dist/cjs` 경로는 제거되었습니다. `@wokwi/elements` 또는 `@wokwi/elements/dist/esm/...` 경로를 사용합니다.
 
 Alternatively, you can load the Wokwi Elements bundle from unpkg's CDN:
 

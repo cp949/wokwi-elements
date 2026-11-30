@@ -1,5 +1,5 @@
 import { render } from '@lit-labs/ssr';
-import { collectResult } from '@lit-labs/ssr/lib/render-result';
+import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
 import { writeFile, mkdir } from 'fs/promises';
 import { CSSResult, TemplateResult } from 'lit';
 import { join } from 'path';

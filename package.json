@@ -1,61 +1,48 @@
 {
   "name": "@wokwi/elements",
   "version": "1.9.2",
-  "main": "dist/cjs/index.js",
-  "module": "./dist/esm/index.js",
+  "type": "module",
+  "main": "./dist/esm/index.js",
   "types": "./dist/esm/index.d.ts",
   "exports": {
     ".": {
-      "node": {
-        "import": {
-          "types": "./dist/esm/node-entry.d.ts",
-          "default": "./dist/esm/node-entry.js"
-        },
-        "default": "./dist/cjs/index.js"
-      },
+      "types": "./dist/esm/index.d.ts",
       "default": "./dist/esm/index.js"
     },
     "./components/utils/*": null,
     "./components/*": {
-      "node": "./dist/cjs/*-element.js",
+      "types": "./dist/esm/*-element.d.ts",
       "default": "./dist/esm/*-element.js"
     },
-    "./dist/cjs": "./dist/cjs/index.js",
-    "./dist/cjs/*.d.ts": "./dist/cjs/*.d.ts",
-    "./dist/cjs/*.js": "./dist/cjs/*.js",
-    "./dist/cjs/*": "./dist/cjs/*.js",
     "./dist/esm": {
-      "node": "./dist/cjs/index.js",
+      "types": "./dist/esm/index.d.ts",
       "default": "./dist/esm/index.js"
     },
-    "./dist/esm/node-entry": "./dist/esm/node-entry.js",
-    "./dist/esm/node-entry.js": "./dist/esm/node-entry.js",
-    "./dist/esm/node-entry.d.ts": "./dist/esm/node-entry.d.ts",
-    "./dist/esm/package.json": "./dist/esm/package.json",
-    "./dist/esm/*.d.ts": {
-      "node": "./dist/cjs/*.d.ts",
-      "default": "./dist/esm/*.d.ts"
-    },
+    "./dist/esm/*.d.ts": "./dist/esm/*.d.ts",
     "./dist/esm/*.js": {
-      "node": "./dist/cjs/*.js",
+      "types": "./dist/esm/*.d.ts",
       "default": "./dist/esm/*.js"
     },
     "./dist/esm/*": {
-      "node": "./dist/cjs/*.js",
+      "types": "./dist/esm/*.d.ts",
       "default": "./dist/esm/*.js"
     },
-    "./*": "./*"
+    "./package.json": "./package.json"
   },
-  "repository": "https://github.com/wokwi/wokwi-elements",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wokwi/wokwi-elements.git"
+  },
   "author": "Uri Shaked <uri@urishaked.com>",
   "license": "MIT",
   "files": [
     "dist"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@eslint/js": "^10.0.1",
     "@lit-labs/ssr": "^3.3.1",
     "@storybook/addon-docs": "10.6.9",
@@ -72,6 +59,7 @@
     "lint-staged": "^10.2.11",
     "playwright": "^1.65.1",
     "prettier": "^3.5.3",
+    "publint": "^0.3.25",
     "react-is": "^16.13.1",
     "rimraf": "^3.0.2",
     "sharp": "^0.35.6",
@@ -87,11 +75,11 @@
     "lit": "^3.0.0"
   },
   "scripts": {
-    "build": "rimraf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.build.json -m esnext --outDir dist/esm && node -e \"require('node:fs').cpSync('packaging/esm', 'dist/esm', { recursive: true })\" && vite build --config vite.lib.config.mjs",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && vite build --config vite.lib.config.mjs",
     "test": "vitest run --dir src",
     "test:watch": "vitest --dir src",
     "test:browser": "node --test tests/browser.mjs",
-    "test:package": "node --test tests/package.mjs && tsc --noEmit --strict --target es2022 --module nodenext tests/package-types.mts",
+    "test:package": "node --test tests/package.mjs && tsc --noEmit --strict --target es2022 --module nodenext tests/package-types.mts && publint --strict && attw --pack . --profile esm-only",
     "lint": "eslint \"src/**/*.ts\"",
     "typecheck": "tsc --noEmit",
     "hooks:install": "husky install",

@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { SSD1306Element } from './ssd1306-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { SSD1306Element } from './ssd1306-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 class MockImageData {
   colorSpace = 'srgb' as const;

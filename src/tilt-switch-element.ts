@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ElementPin } from '.';
+import type { ElementPin } from './pin.js';
 import { GND, VCC } from './pin.js';
 
 @customElement('wokwi-tilt-switch')

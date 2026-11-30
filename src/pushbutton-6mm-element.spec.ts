@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { Pushbutton6mmElement } from './pushbutton-6mm-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { Pushbutton6mmElement } from './pushbutton-6mm-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('Pushbutton6mmElement', () => {
   it('should render to svg', async () => {

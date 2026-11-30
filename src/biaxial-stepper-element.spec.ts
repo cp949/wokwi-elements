@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { BiaxialStepperElement } from './biaxial-stepper-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { BiaxialStepperElement } from './biaxial-stepper-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('BiaxialStepperElement', () => {
   it('should render to svg', async () => {

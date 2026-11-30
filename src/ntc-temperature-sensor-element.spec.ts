@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { NTCTemperatureSensorElement } from './ntc-temperature-sensor-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { NTCTemperatureSensorElement } from './ntc-temperature-sensor-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('NTCTemperatureSensorElement', () => {
   it('should render to svg', async () => {

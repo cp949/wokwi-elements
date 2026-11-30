@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from '.';
+import type { ElementPin } from './pin.js';
 
 @customElement('wokwi-rgb-led')
 export class RGBLedElement extends LitElement {

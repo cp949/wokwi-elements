@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { HeartBeatSensorElement } from './heart-beat-sensor-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { HeartBeatSensorElement } from './heart-beat-sensor-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('HeartBeatSensorElement', () => {
   it('should render to svg', async () => {

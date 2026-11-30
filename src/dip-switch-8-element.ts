@@ -1,6 +1,6 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from '.';
+import type { ElementPin } from './pin.js';
 
 @customElement('wokwi-dip-switch-8')
 export class DipSwitch8Element extends LitElement {

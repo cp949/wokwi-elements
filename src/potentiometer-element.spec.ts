@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { PotentiometerElement } from './potentiometer-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { PotentiometerElement } from './potentiometer-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('PotentiometerElement', () => {
   it('should render to svg', async () => {

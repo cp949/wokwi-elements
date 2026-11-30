@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { MPU6050Element } from './mpu6050-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { MPU6050Element } from './mpu6050-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('MPU6050Element', () => {
   it('should render to svg', async () => {

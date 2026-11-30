@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { SlideSwitchElement } from './slide-switch-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { SlideSwitchElement } from './slide-switch-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('SlideSwitchElement', () => {
   it('should render to svg', async () => {

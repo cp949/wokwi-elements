@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { RGBLedElement } from './rgb-led-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { RGBLedElement } from './rgb-led-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('RGBLedElement', () => {
   it('should render to svg', async () => {

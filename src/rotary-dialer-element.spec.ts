@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { RotaryDialerElement } from './rotary-dialer-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { RotaryDialerElement } from './rotary-dialer-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('RotaryDialerElement', () => {
   it('should render to svg', async () => {

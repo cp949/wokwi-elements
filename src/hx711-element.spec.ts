@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { HX711Element } from './hx711-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { HX711Element } from './hx711-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('HX711Element', () => {
   it('should render to svg', async () => {

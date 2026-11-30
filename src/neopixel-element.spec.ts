@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { NeoPixelElement } from './neopixel-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { NeoPixelElement } from './neopixel-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('NeoPixelElement', () => {
   it('should render to svg', async () => {

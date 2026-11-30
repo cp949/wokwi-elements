@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { PIRMotionSensorElement } from './pir-motion-sensor-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { PIRMotionSensorElement } from './pir-motion-sensor-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('PIRMotionSensorElement', () => {
   it('should render to svg', async () => {

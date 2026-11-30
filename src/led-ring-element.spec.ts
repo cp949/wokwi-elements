@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { LEDRingElement } from './led-ring-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { LEDRingElement } from './led-ring-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('LEDRingElement', () => {
   it('should render to svg', async () => {

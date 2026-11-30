@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
-import { BuzzerElement } from './buzzer-element';
-import { renderToPng, savePng } from './utils/test-utils';
+import { BuzzerElement } from './buzzer-element.js';
+import { renderToPng, savePng } from './utils/test-utils.js';
 
 describe('BuzzerElement', () => {
   it('should render to svg', async () => {
