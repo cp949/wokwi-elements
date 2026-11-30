@@ -1,5 +1,5 @@
 // React JSX에서 wokwi-* 태그 타입이 적용되는지 확인한다.
-import '@wokwi/elements';
+import '@cp949/wokwi-elements';
 
 export const led = <wokwi-led color="red" value={true} />;
 export const uno = <wokwi-arduino-uno led13={true} />;

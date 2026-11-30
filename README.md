@@ -2,10 +2,11 @@
 
 Web Components for Arduino and various electronic parts.
 
-[![NPM Version](https://img.shields.io/npm/v/@wokwi/elements)](https://www.npmjs.com/package/@wokwi/elements)
-[![Gitpod ready-to-code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/wokwi/wokwi-elements)
+[wokwi/wokwi-elements](https://github.com/wokwi/wokwi-elements)의 `@wokwi/elements` 1.9.2에서 갈라진 fork입니다. 패키지 이름은 `@cp949/wokwi-elements`이며, **아직 npm에 게시하지 않았습니다.** 아래의 설치와 CDN 예시는 게시한 뒤에 동작합니다.
 
-Check out [the component catalog](https://elements.wokwi.com).
+[![Gitpod ready-to-code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/cp949/wokwi-elements)
+
+Check out [the component catalog](https://elements.wokwi.com) of the original project.
 
 Note: these elements only provide the presentation and display of the represented hardware. They do not provide the functional simulation code of the hardware. That is dependant on the application (simulator) that you wish to use these with, and thus up to you to create.
 
@@ -14,31 +15,33 @@ Note: these elements only provide the presentation and display of the represente
 You can install the package with `npm` and then import it into your code:
 
 ```js
-import '@wokwi/elements';
+import '@cp949/wokwi-elements';
 ```
 
-일부 부품만 사용하는 앱은 `@wokwi/elements/components/<부품 이름>`을 가져올 수 있습니다.
+일부 부품만 사용하는 앱은 `@cp949/wokwi-elements/components/<부품 이름>`을 가져올 수 있습니다.
 경로의 부품 이름은 태그에서 `wokwi-`를 뺀 이름입니다.
 
 ```js
-import '@wokwi/elements/components/led';
-import '@wokwi/elements/components/pushbutton';
+import '@cp949/wokwi-elements/components/led';
+import '@cp949/wokwi-elements/components/pushbutton';
 ```
 
 각 경로는 해당 부품과 그 부품이 사용하는 모듈을 불러옵니다.
-클래스가 필요하면 `import { LEDElement } from '@wokwi/elements/components/led'`처럼 가져옵니다.
+클래스가 필요하면 `import { LEDElement } from '@cp949/wokwi-elements/components/led'`처럼 가져옵니다.
 
 이 패키지는 ESM만 배포하며 Node.js 22.12 이상이 필요합니다.
-CommonJS 코드에서는 `const { LEDElement } = require('@wokwi/elements')`로 불러옵니다(Node.js의 `require(esm)` 지원).
-1.x의 `dist/cjs` 경로는 제거되었습니다. `@wokwi/elements` 또는 `@wokwi/elements/dist/esm/...` 경로를 사용합니다.
+CommonJS 코드에서는 `const { LEDElement } = require('@cp949/wokwi-elements')`로 불러옵니다(Node.js의 `require(esm)` 지원).
+원본 1.x의 `dist/cjs` 경로는 없습니다. `@cp949/wokwi-elements` 또는 `@cp949/wokwi-elements/dist/esm/...` 경로를 사용합니다.
+
+`@wokwi/elements`에서 옮길 때는 의존성을 완전히 교체합니다. `wokwi-*` 태그 이름이 같아, 두 패키지를 한 화면에서 함께 불러오면 커스텀 요소 등록이 충돌합니다.
 
 Alternatively, you can load the Wokwi Elements bundle from unpkg's CDN:
 
 ```html
-<script src="https://unpkg.com/@wokwi/elements@1.9.2/dist/wokwi-elements.bundle.js"></script>
+<script src="https://unpkg.com/@cp949/wokwi-elements@2.0.0/dist/wokwi-elements.bundle.js"></script>
 ```
 
-다른 버전을 사용하려면 URL의 버전 번호를 변경합니다. [npm 버전 목록](https://www.npmjs.com/package/@wokwi/elements?activeTab=versions)
+다른 버전을 사용하려면 URL의 버전 번호를 변경합니다. [npm 버전 목록](https://www.npmjs.com/package/@cp949/wokwi-elements?activeTab=versions)
 
 ## Local development
 
@@ -92,12 +95,26 @@ npx playwright install chromium
 1. `.changeset/`에 변경 파일이 있으면 `version`과 `CHANGELOG.md`를 갱신하는 PR을 만들거나 갱신합니다.
 2. 그 PR이 머지되면 unit, 패키지, 번들 테스트를 통과한 뒤 npm에 배포하고 git 태그와 GitHub Release를 만듭니다. 시각 회귀 테스트는 `ci.yml`에서 실행하며 배포를 막지 않습니다.
 
-이 workflow는 `wokwi/wokwi-elements`에서만 실행되고 fork에서는 건너뜁니다. 원본 저장소에서 처음 사용하기 전에 다음 설정이 필요합니다.
+이 workflow는 `cp949/wokwi-elements`에서만 실행됩니다. 사용하기 전에 GitHub에서 다음을 설정합니다.
 
-- npmjs.com의 `@wokwi/elements` 설정에서 [trusted publisher](https://docs.npmjs.com/trusted-publishers)를 추가합니다. Organization은 `wokwi`, Repository는 `wokwi-elements`, Workflow filename은 `release.yml`입니다. Environment name은 비워 둡니다.
+- fork 저장소는 Actions 탭에서 workflow 실행을 허용합니다.
+- Settings > Actions > General에서 "Allow GitHub Actions to create and approve pull requests"를 켭니다.
+
+### 첫 게시
+
+`@cp949/wokwi-elements`는 아직 npm에 없습니다. [`npm trust` 문서](https://docs.npmjs.com/cli/v11/commands/npm-trust)는 패키지가 registry에 있어야 자동 배포 인증을 설정할 수 있다고 안내합니다. 따라서 첫 버전은 수동으로 게시합니다.
+
+1. 버전 PR을 머지합니다. 이때 `publish` job은 인증 설정이 없어 실패할 것으로 예상합니다.
+2. 머지된 `main`을 받아 `npm ci`, `npm test`, `npm run build`, `npm run test:package`, `npm run test:browser`를 실행합니다.
+3. `cp949` scope에 게시 권한이 있는 npm 계정으로 `npm login`한 뒤 `npm publish`를 실행합니다. 공개 범위는 `publishConfig`에 설정되어 있습니다.
+4. `npx changeset git-tag`로 태그를 만들고 push합니다.
+
+### 자동 배포 연결
+
+첫 게시 뒤, 다음 버전 PR을 머지하기 직전에 설정합니다. 새 설정은 2일 안에 첫 배포에 성공하지 않으면 만료됩니다.
+
+- npmjs.com의 `@cp949/wokwi-elements` 설정에서 [trusted publisher](https://docs.npmjs.com/trusted-publishers)를 추가합니다. Organization or user는 `cp949`, Repository는 `wokwi-elements`, Workflow filename은 `release.yml`입니다. Environment name은 비워 둡니다.
 - 같은 화면의 Allowed actions에서 `npm publish`를 허용합니다. **2026-09-03 이후에 만든 설정은 `npm stage publish`만 기본 허용하므로, 이 항목을 빠뜨리면 배포가 실패합니다.**
-- 새 trusted publisher 설정은 2일 안에 첫 배포에 성공하지 않으면 만료됩니다. 배포하기 직전에 설정합니다.
-- GitHub의 Settings > Actions > General에서 "Allow GitHub Actions to create and approve pull requests"를 켭니다.
 
 ## Creating a new element
 

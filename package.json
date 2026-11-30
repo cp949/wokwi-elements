@@ -1,5 +1,5 @@
 {
-  "name": "@wokwi/elements",
+  "name": "@cp949/wokwi-elements",
   "version": "1.9.2",
   "type": "module",
   "main": "./dist/esm/index.js",
@@ -33,13 +33,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wokwi/wokwi-elements.git"
+    "url": "git+https://github.com/cp949/wokwi-elements.git"
   },
   "author": "Uri Shaked <uri@urishaked.com>",
   "license": "MIT",
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.12"
   },

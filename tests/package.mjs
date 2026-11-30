@@ -17,10 +17,10 @@ function runModule(source) {
 }
 
 test('패키지 루트는 ESM 산출물을 가리키고 require로도 같은 모듈을 불러온다', async () => {
-  assert.match(import.meta.resolve('@wokwi/elements'), /\/dist\/esm\/index\.js$/);
+  assert.match(import.meta.resolve('@cp949/wokwi-elements'), /\/dist\/esm\/index\.js$/);
 
-  const esm = await import('@wokwi/elements');
-  const required = require('@wokwi/elements');
+  const esm = await import('@cp949/wokwi-elements');
+  const required = require('@cp949/wokwi-elements');
   assert.strictEqual(required.LEDElement, esm.LEDElement);
   assert.equal(esm.default, undefined);
 });
@@ -29,14 +29,14 @@ test('루트, components, dist/esm 하위 경로는 같은 부품 클래스를 �
   runModule(`
     import assert from 'node:assert/strict';
     import { createRequire } from 'node:module';
-    import { LEDElement as root } from '@wokwi/elements';
-    import { LEDElement as component } from '@wokwi/elements/components/led';
-    import { LEDElement as directory } from '@wokwi/elements/dist/esm';
-    import { LEDElement as withExtension } from '@wokwi/elements/dist/esm/led-element.js';
-    import { LEDElement as withoutExtension } from '@wokwi/elements/dist/esm/led-element';
-    import { clamp } from '@wokwi/elements/dist/esm/utils/clamp';
+    import { LEDElement as root } from '@cp949/wokwi-elements';
+    import { LEDElement as component } from '@cp949/wokwi-elements/components/led';
+    import { LEDElement as directory } from '@cp949/wokwi-elements/dist/esm';
+    import { LEDElement as withExtension } from '@cp949/wokwi-elements/dist/esm/led-element.js';
+    import { LEDElement as withoutExtension } from '@cp949/wokwi-elements/dist/esm/led-element';
+    import { clamp } from '@cp949/wokwi-elements/dist/esm/utils/clamp';
     const require = createRequire(import.meta.url);
-    for (const led of [component, directory, withExtension, withoutExtension, require('@wokwi/elements/components/led').LEDElement]) {
+    for (const led of [component, directory, withExtension, withoutExtension, require('@cp949/wokwi-elements/components/led').LEDElement]) {
       assert.strictEqual(led, root);
     }
     assert.equal(typeof clamp, 'function');
@@ -47,7 +47,7 @@ test('루트, components, dist/esm 하위 경로는 같은 부품 클래스를 �
 test('components 경로는 해당 부품만 등록한다', () => {
   runModule(`
     import assert from 'node:assert/strict';
-    import { LEDElement } from '@wokwi/elements/components/led';
+    import { LEDElement } from '@cp949/wokwi-elements/components/led';
     assert.strictEqual(customElements.get('wokwi-led'), LEDElement);
     assert.equal(customElements.get('wokwi-pushbutton'), undefined);
   `);
@@ -55,16 +55,16 @@ test('components 경로는 해당 부품만 등록한다', () => {
 
 test('CommonJS 산출물과 내부 utils 경로는 공개하지 않는다', () => {
   for (const specifier of [
-    '@wokwi/elements/dist/cjs/index.js',
-    '@wokwi/elements/dist/cjs',
-    '@wokwi/elements/components/utils/clamp',
+    '@cp949/wokwi-elements/dist/cjs/index.js',
+    '@cp949/wokwi-elements/dist/cjs',
+    '@cp949/wokwi-elements/components/utils/clamp',
   ]) {
     assert.throws(() => require.resolve(specifier), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
   }
 });
 
 test('package.json은 공개하고 CDN 번들은 파일로만 배포한다', () => {
-  assert.equal(require('@wokwi/elements/package.json').name, '@wokwi/elements');
+  assert.equal(require('@cp949/wokwi-elements/package.json').name, '@cp949/wokwi-elements');
   // IIFE 번들은 <script> 전용이라 exports에 넣지 않는다. CDN은 파일 경로로 제공한다.
   for (const file of ['wokwi-elements.bundle.js', 'wokwi-elements.bundle.min.js']) {
     assert.ok(existsSync(new URL(`../dist/${file}`, import.meta.url)), file);
@@ -72,11 +72,11 @@ test('package.json은 공개하고 CDN 번들은 파일로만 배포한다', () 
 });
 
 test('custom-elements.json에 공개 부품 50개의 태그와 속성이 있다', () => {
-  const manifest = require('@wokwi/elements/custom-elements.json');
+  const manifest = require('@cp949/wokwi-elements/custom-elements.json');
   // package.json의 customElements 필드(IDE·도구가 읽는 경로)와 exports 경로가 같은 파일이어야 한다.
-  const { customElements: manifestPath } = require('@wokwi/elements/package.json');
+  const { customElements: manifestPath } = require('@cp949/wokwi-elements/package.json');
   assert.strictEqual(
-    require.resolve('@wokwi/elements/custom-elements.json'),
+    require.resolve('@cp949/wokwi-elements/custom-elements.json'),
     fileURLToPath(new URL(`../${manifestPath}`, import.meta.url)),
   );
   const elements = manifest.modules

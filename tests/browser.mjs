@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import * as esm from '@wokwi/elements';
+import * as esm from '@cp949/wokwi-elements';
 
 const bundlePath = fileURLToPath(new URL('../dist/wokwi-elements.bundle.min.js', import.meta.url));
 // Node에는 HTMLElement 전역이 없으므로 Lit 요소의 정적 필드로 부품 클래스를 고른다.
