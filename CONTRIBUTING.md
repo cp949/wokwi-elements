@@ -15,10 +15,10 @@ for the element is released under a permissive license (such as
 MIT, BSD, Apache, or CC-BY), and that you give credits to the
 original authors as required.
 
-To create the element, use our generator (`scripts/new-element.mjs`), by running:
+To create the element, use our generator (`packages/wokwi-elements/scripts/new-element.mjs`), by running:
 
 ```
-npm run new-element -- demo
+pnpm run new-element demo
 ```
 
 Replacing `demo` with your actual element name (e.g. `led`).
@@ -27,7 +27,7 @@ Running this command will also generate a Storybook file for
 the new element. You can then start Storybook by runnning:
 
 ```
-npm run storybook
+pnpm run storybook
 ```
 
 This will open a local dev server at http://localhost:6006, where you
@@ -36,7 +36,7 @@ https://elements.wokwi.com.
 
 ## Changesets
 
-If your change affects the published package, run `npm run changeset` and commit
+If your change affects the published package, run `pnpm run changeset` and commit
 the generated `.changeset/*.md` file with your change. Do not edit the `version`
 field in `package.json` by hand.
 
@@ -50,11 +50,11 @@ Please make sure to follow these guidelines when working on your new element:
 2. Make sure that your element renders well and functions on mobile devices.
 3. Add docstring to the element class and any public properties/methods. These
    doc strings will appear in the Docs tag in storybook. Check out the [Resistor
-   Element](src/resistor-element.ts) for an example.
+   Element](packages/wokwi-elements/src/resistor-element.ts) for an example.
 4. Include a `pinInfo` property in your elements. This property defines the pins
    of the element, specifying at least the name and x/y position of each pin.
 
-   Example (from the [LED element](src/led-element.ts)):
+   Example (from the [LED element](packages/wokwi-elements/src/led-element.ts)):
 
    ```typescript
    readonly pinInfo: ElementPin[] = [
@@ -64,7 +64,7 @@ Please make sure to follow these guidelines when working on your new element:
    ```
 
 5. Create a storybook story for each element configuration. For example, check the [LCD1602
-   stories](src/lcd1602-element.stories.ts)
+   stories](apps/storybook/stories/lcd1602-element.stories.ts)
 6. 배포 대상 TypeScript 파일의 상대 import와 export에는 실행 시 생성될 `.js` 확장자를 붙입니다.
 7. Your commit messages should follow the [conventional commits
    standard](https://www.conventionalcommits.org/), e.g.:

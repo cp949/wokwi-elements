@@ -5,7 +5,7 @@
   "categories": {
     "correctness": "off"
   },
-  // oxlint에 내장되지 않은 규칙은 ESLint 플러그인을 그대로 실행한다. JS 플러그인은 alpha이므로 npm run test:lint로 확인한다.
+  // oxlint에 내장되지 않은 규칙은 ESLint 플러그인을 그대로 실행한다. JS 플러그인은 alpha이므로 pnpm run test:lint로 확인한다.
   "jsPlugins": ["eslint-plugin-lit", "eslint-plugin-wc", "eslint-plugin-storybook"],
   "env": {
     "browser": true,
