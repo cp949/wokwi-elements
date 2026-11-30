@@ -1,6 +1,7 @@
 name: Release
 
-# changeset이 있으면 버전 PR을 만들고, 버전 PR이 머지되면 npm에 배포한다.
+# main의 version이 npm에 없으면 테스트 뒤 배포한다. 버전은 push 전에 로컬에서 갱신한다.
+# 이 저장소는 버전 PR을 쓰지 않는다. changeset이 남아 있으면 version job이 PR을 만들려고 하므로 남긴 채 push하지 않는다.
 # npm 인증은 trusted publishing(OIDC)을 사용하므로 NPM_TOKEN이 없다. 설정 방법은 README의 "릴리스" 참고.
 on:
   push:
@@ -90,7 +91,7 @@ jobs:
 
       - run: pnpm --filter @cp949/wokwi-elements exec playwright install --with-deps chromium
 
-      # GITHUB_TOKEN으로 만든 버전 PR에서는 CI가 실행되지 않으므로, 배포 전에 여기서 검사한다.
+      # ci.yml의 결과를 기다리지 않고 실행되므로, 배포 전에 여기서 검사한다.
       - run: pnpm run test
 
       - run: pnpm run build

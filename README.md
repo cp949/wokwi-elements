@@ -66,28 +66,42 @@ JS 플러그인은 alpha라서 `oxlint`를 올릴 때는 `pnpm run test:lint`를
 
 버전과 변경 기록은 [Changesets](https://changesets.dev)로 관리합니다. 배포되는 결과가 달라지는 변경에는 `pnpm run changeset`으로 `.changeset/*.md` 파일을 만들어 함께 커밋합니다. `packages/wokwi-elements/package.json`의 `version`은 직접 고치지 않습니다.
 
-`main`에 push하면 `.github/workflows/release.yml`이 다음 순서로 동작합니다.
+이 저장소는 버전 PR을 쓰지 않습니다. 릴리스할 때는 다음 순서로 진행합니다.
 
-1. `.changeset/`에 변경 파일이 있으면 `version`과 `CHANGELOG.md`를 갱신하는 PR을 만들거나 갱신합니다.
-2. 그 PR이 머지되면 unit, 패키지, 번들 테스트를 통과한 뒤 npm에 배포하고 git 태그와 GitHub Release를 만듭니다. 시각 회귀 테스트는 `ci.yml`에서 실행하며 배포를 막지 않습니다.
+1. `dev`에서 `pnpm run changeset:version`을 실행하고 결과를 커밋합니다. `version`과 `CHANGELOG.md`가 갱신되고 `.changeset/`의 변경 파일이 삭제됩니다.
+2. `dev`를 push해 CI가 통과하는지 확인합니다.
+3. `dev`를 `main`에 병합해 push합니다.
 
-이 workflow는 `cp949/wokwi-elements`에서만 실행됩니다. 사용하기 전에 GitHub에서 다음을 설정합니다.
+`main`에 push하면 `.github/workflows/release.yml`이 `.changeset/`과 npm의 게시 상태를 보고 다음과 같이 동작합니다.
+
+| `main`의 상태                                 | 동작                                                                                      |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 변경 파일이 없고 현재 `version`이 npm에 없음  | unit, 패키지, 번들 테스트를 통과한 뒤 npm에 배포하고 git 태그와 GitHub Release를 만듭니다 |
+| 변경 파일이 없고 현재 `version`이 이미 게시됨 | 배포하지 않습니다                                                                         |
+| 릴리스 대상이 적힌 변경 파일이 남아 있음      | 버전 PR을 만들려고 합니다                                                                 |
+
+**변경 파일을 남긴 채 `main`에 push하지 않습니다.** PR 생성을 허용하지 않으므로 해당 job이 실패할 것으로 예상하며, 릴리스용 브랜치가 원격에 남을 수 있습니다.
+
+시각 회귀 테스트는 `ci.yml`에서 실행하며 배포를 막지 않습니다.
+
+이 workflow는 `cp949/wokwi-elements`에서만 실행됩니다. GitHub에서 다음을 설정합니다.
 
 - fork 저장소는 Actions 탭에서 workflow 실행을 허용합니다.
-- Settings > Actions > General에서 "Allow GitHub Actions to create and approve pull requests"를 켭니다.
+- Settings > Actions > General의 "Allow GitHub Actions to create and approve pull requests"는 끈 상태로 둡니다.
 
 ### 첫 게시
 
-`@cp949/wokwi-elements`는 아직 npm에 없습니다. [`npm trust` 문서](https://docs.npmjs.com/cli/v11/commands/npm-trust)는 패키지가 registry에 있어야 자동 배포 인증을 설정할 수 있다고 안내합니다. 따라서 첫 버전은 수동으로 게시합니다.
+[`npm trust` 문서](https://docs.npmjs.com/cli/v11/commands/npm-trust)는 패키지가 registry에 있어야 자동 배포 인증을 설정할 수 있다고 안내합니다. 따라서 첫 버전은 `main`에 push하기 전에 수동으로 게시합니다.
 
-1. 버전 PR을 머지합니다. 이때 `publish` job은 인증 설정이 없어 실패할 것으로 예상합니다.
-2. 머지된 `main`을 받아 `pnpm install --frozen-lockfile`, `pnpm run test`, `pnpm run test:package`, `pnpm run test:browser`를 실행합니다.
+1. 릴리스 순서 1, 2를 진행하고 `dev`를 로컬 `main`에 병합합니다. 아직 push하지 않습니다.
+2. `main`에서 `pnpm install --frozen-lockfile`, `pnpm run test`, `pnpm run build`, `pnpm run test:package`, `pnpm run test:browser`를 실행합니다.
 3. `cp949` scope에 게시 권한이 있는 npm 계정으로 `npm login`한 뒤 `pnpm --filter @cp949/wokwi-elements publish`를 실행합니다. 공개 범위는 `publishConfig`에 설정되어 있습니다.
-4. `pnpm exec changeset git-tag`로 태그를 만들고 push합니다.
+4. `pnpm view @cp949/wokwi-elements version`에 게시한 버전이 표시되는지 확인합니다. 표시되기 전에 `main`을 push하면 workflow가 같은 버전을 다시 배포하려고 합니다.
+5. `pnpm exec changeset git-tag`로 태그를 만들고 `main`과 태그를 push합니다. 첫 버전의 GitHub Release는 자동으로 만들어지지 않습니다.
 
 ### 자동 배포 연결
 
-첫 게시 뒤, 다음 버전 PR을 머지하기 직전에 설정합니다. 새 설정은 2일 안에 첫 배포에 성공하지 않으면 만료됩니다.
+첫 게시 뒤, 다음 버전을 `main`에 push하기 직전에 설정합니다. 새 설정은 2일 안에 첫 배포에 성공하지 않으면 만료됩니다.
 
 - npmjs.com의 `@cp949/wokwi-elements` 설정에서 [trusted publisher](https://docs.npmjs.com/trusted-publishers)를 추가합니다. Organization or user는 `cp949`, Repository는 `wokwi-elements`, Workflow filename은 `release.yml`입니다. Environment name은 비워 둡니다.
 - 같은 화면의 Allowed actions에서 `npm publish`를 허용합니다. **2026-09-03 이후에 만든 설정은 `npm stage publish`만 기본 허용하므로, 이 항목을 빠뜨리면 배포가 실패합니다.**
