@@ -1,5 +1,11 @@
 # @cp949/wokwi-elements
 
+## 2.0.1
+
+### Patch Changes
+
+- 500d47e: 패키지 `README.md`를 한국어로 다시 썼습니다. 코드는 바뀌지 않았습니다.
+
 ## 2.0.0
 
 ### Major Changes
