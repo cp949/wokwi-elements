@@ -1,9 +1,9 @@
-# 설치: npm run hooks:install
+# npm install 시 lefthook postinstall이 자동 설치한다. 끄려면 LEFTHOOK=0 환경 변수를 설정한다.
 pre-commit:
   piped: true
   jobs:
     - name: eslint
-      glob: 'src/**/*.ts'
+      glob: 'src/*.ts'
       run: npx eslint --fix {staged_files}
       stage_fixed: true
     - name: prettier

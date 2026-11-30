@@ -52,7 +52,7 @@ npm ci
 ```
 
 로컬 개발 기준은 Node.js 24이며, CI는 Node.js 22·24·26에서 실행합니다.
-Git pre-commit 훅을 활성화하려면 설치 후 `npm run hooks:install`을 실행합니다.
+`npm ci` 시 lefthook이 Git pre-commit 훅(ESLint, Prettier)을 자동 설치합니다. 설치하지 않으려면 `LEFTHOOK=0 npm ci`로 설치합니다.
 배포용 파일을 생성하려면 `npm run build`를 실행합니다. `npm pack`과 `npm publish`도 패키징 전에 빌드합니다.
 
 Then start storybook:
