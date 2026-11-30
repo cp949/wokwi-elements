@@ -2,7 +2,7 @@
 
 Web Components for Arduino and various electronic parts.
 
-[wokwi/wokwi-elements](https://github.com/wokwi/wokwi-elements)의 `@wokwi/elements` 1.9.2에서 갈라진 fork입니다. 패키지 이름은 `@cp949/wokwi-elements`이며, **아직 npm에 게시하지 않았습니다.** 아래의 설치와 CDN 예시는 게시한 뒤에 동작합니다.
+[wokwi/wokwi-elements](https://github.com/wokwi/wokwi-elements)의 `@wokwi/elements` 1.9.2에서 갈라진 fork입니다. 패키지 이름은 `@cp949/wokwi-elements`입니다.
 
 Check out [the component catalog](https://elements.wokwi.com) of the original project.
 
