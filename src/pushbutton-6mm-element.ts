@@ -156,8 +156,9 @@ export class Pushbutton6mmElement extends LitElement {
           y="0.59993488"
           rx="0.014974313"
         />
-        ${xray
-          ? svg`
+        ${
+          xray
+            ? svg`
              <rect
        style="opacity:0.3;fill:#b3b3b3;stroke-width:3.86235;paint-order:stroke markers fill"
        id="rect18-7"
@@ -176,7 +177,8 @@ export class Pushbutton6mmElement extends LitElement {
                 rx="0.12476496"
               />
             `
-          : ''}
+            : ''
+        }
         <rect
           style="fill:#b3b3b3;stroke-width:1.69238;paint-order:stroke markers fill"
           id="rect18-5"

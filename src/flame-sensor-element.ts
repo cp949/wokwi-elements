@@ -123,12 +123,16 @@ export class FlameSensorElement extends LitElement {
         <filter id="ledFilter" x="-0.8" y="-0.8" height="5.2" width="5.8">
           <feGaussianBlur stdDeviation="2" />
         </filter>
-        ${ledPower &&
-        svg`<circle cx="153.2" cy="7.5" r="7" fill="#80ff80" filter="url(#ledFilter)" />`}
+        ${
+          ledPower &&
+          svg`<circle cx="153.2" cy="7.5" r="7" fill="#80ff80" filter="url(#ledFilter)" />`
+        }
         <rect x="145" y="48.3" width="16.7" height="5.52" fill="#dae3eb" />
         <rect x="149" y="48.1" width="8.43" height="5.9" fill="#fffefe" />
-        ${ledSignal &&
-        svg`<circle cx="153.2" cy="51.3" r="7" fill="#80ff80" filter="url(#ledFilter)" />`}
+        ${
+          ledSignal &&
+          svg`<circle cx="153.2" cy="51.3" r="7" fill="#80ff80" filter="url(#ledFilter)" />`
+        }
 
         <path d="m134 53.8v-16.7h-5.52v16.7z" fill="#dae3eb" />
         <path d="m134 49.7v-8.43h-5.9v8.43z" fill="#29261c" />

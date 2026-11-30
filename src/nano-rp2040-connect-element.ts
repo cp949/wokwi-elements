@@ -312,13 +312,17 @@ export class NanoRP2040ConnectElement extends LitElement {
             <feGaussianBlur stdDeviation="2" />
           </filter>
 
-          ${ledBuiltIn &&
-          svg`<circle cx="14.5" cy="14.5" r="3" fill="red" filter="url(#ledFilter)" />`}
+          ${
+            ledBuiltIn &&
+            svg`<circle cx="14.5" cy="14.5" r="3" fill="red" filter="url(#ledFilter)" />`
+          }
 
           <!-- LED POWER -->
           <rect x="11.9" y="50.9" width="4.94" height="4.06" fill="#f1d99f" />
-          ${ledPower &&
-          svg`<circle cx="14.5" cy="53" r="3" fill="#80ff80" filter="url(#ledFilter)" />`}
+          ${
+            ledPower &&
+            svg`<circle cx="14.5" cy="53" r="3" fill="#80ff80" filter="url(#ledFilter)" />`
+          }
 
           <!-- LED RGB -->
           <g fill="#ffdc8e">

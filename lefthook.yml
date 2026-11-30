@@ -6,7 +6,7 @@ pre-commit:
       glob: 'src/*.ts'
       run: npx eslint --fix {staged_files}
       stage_fixed: true
-    - name: prettier
-      glob: '*.{ts,mjs,js,json,md,yml}'
-      run: npx prettier --write --ignore-unknown {staged_files}
+    - name: oxfmt
+      glob: '*.{ts,tsx,mts,mjs,js,json,md,yml}'
+      run: npx oxfmt --write --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true

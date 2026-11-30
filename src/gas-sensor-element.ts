@@ -87,8 +87,10 @@ export class GasSensorElement extends LitElement {
           x="83.162689"
           y="5.8179226"
         />
-        ${ledPower &&
-        svg`<circle cx="85.5" cy="8" r="1.8" fill="#03f704" filter="url(#ledFilter)" />`}
+        ${
+          ledPower &&
+          svg`<circle cx="85.5" cy="8" r="1.8" fill="#03f704" filter="url(#ledFilter)" />`
+        }
         <rect
           style="fill:#999999;stroke-width:1.5747;paint-order:stroke markers fill"
           id="rect17-9"

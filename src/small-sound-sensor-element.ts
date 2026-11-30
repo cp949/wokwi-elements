@@ -124,8 +124,9 @@ export class SmallSoundSensorElement extends LitElement {
         <rect x="51.5" y="45.1" width="9.56" height="3.28" fill="#a19e9e" />
         <rect x="54.3" y="45.1" width="3.98" height="3.28" fill="#f1d99f" />
 
-        ${ledSignal &&
-        svg`<circle cx="56" cy="47" r="7" fill="#80ff80" filter="url(#ledFilter)" />`}
+        ${
+          ledSignal && svg`<circle cx="56" cy="47" r="7" fill="#80ff80" filter="url(#ledFilter)" />`
+        }
 
         <!-- Resistors -->
         <rect

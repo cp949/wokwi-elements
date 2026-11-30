@@ -208,16 +208,20 @@ export class FranzininhoElement extends LitElement {
           <circle cx="33.6" cy="25.9" r="1.6" fill-opacity=".64" />
           <circle cx="33.6" cy="25.9" r="1.2" fill-opacity=".92" />
         </g>
-        ${ledPower &&
-        svg`<circle cx="33.6" cy="25.9" r="1.8" fill="#03f704" filter="url(#ledFilter)" />`}
+        ${
+          ledPower &&
+          svg`<circle cx="33.6" cy="25.9" r="1.8" fill="#03f704" filter="url(#ledFilter)" />`
+        }
 
         <!-- LED1 -->
         <g fill="#d8e208">
           <circle cx="38.35" cy="25.9" r="1.6" fill-opacity=".64" />
           <circle cx="38.35" cy="25.9" r="1.2" fill-opacity=".92" />
         </g>
-        ${led1 &&
-        svg`<circle cx="38.35" cy="25.9" r="1.8" fill="#fcfd00" filter="url(#ledFilter)" />`}
+        ${
+          led1 &&
+          svg`<circle cx="38.35" cy="25.9" r="1.8" fill="#fcfd00" filter="url(#ledFilter)" />`
+        }
 
         <g fill="#fff">
           <text x="32.5" dy="23.4">ON</text>

@@ -253,23 +253,31 @@ export class ArduinoNanoElement extends LitElement {
         <!-- LEDs -->
         <g transform="translate(27.7 5)">
           <use xlink:href="#led-body" />
-          ${ledTX &&
-          svg`<circle cx="1.3" cy=".55" r="1.3" fill="#ff8080" filter="url(#ledFilter)" />`}
+          ${
+            ledTX &&
+            svg`<circle cx="1.3" cy=".55" r="1.3" fill="#ff8080" filter="url(#ledFilter)" />`
+          }
         </g>
         <g transform="translate(27.7 7)">
           <use xlink:href="#led-body" />
-          ${ledRX &&
-          svg`<circle cx="1.3" cy=".55" r="1.3" fill="#80ff80" filter="url(#ledFilter)" />`}
+          ${
+            ledRX &&
+            svg`<circle cx="1.3" cy=".55" r="1.3" fill="#80ff80" filter="url(#ledFilter)" />`
+          }
         </g>
         <g transform="translate(27.7 9)">
           <use xlink:href="#led-body" />
-          ${ledPower &&
-          svg`<circle cx="1.3" cy=".55" r="1.3" fill="#80ff80" filter="url(#ledFilter)" />`}
+          ${
+            ledPower &&
+            svg`<circle cx="1.3" cy=".55" r="1.3" fill="#80ff80" filter="url(#ledFilter)" />`
+          }
         </g>
         <g transform="translate(27.7 11)">
           <use xlink:href="#led-body" />
-          ${led13 &&
-          svg`<circle cx="1.3" cy=".55" r="1.3" fill="#ffff80" filter="url(#ledFilter)" />`}
+          ${
+            led13 &&
+            svg`<circle cx="1.3" cy=".55" r="1.3" fill="#ffff80" filter="url(#ledFilter)" />`
+          }
         </g>
 
         <!-- reset button -->

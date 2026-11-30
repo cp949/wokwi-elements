@@ -269,8 +269,10 @@ export class ArduinoMegaElement extends LitElement {
         <!-- LEDs -->
         <g transform="translate(72.20 15.58)">
           <use xlink:href="#led-body" />
-          ${ledPower &&
-          svg`<circle cx="1.3" cy="0.55" r="1.3" fill="#80ff80" filter="url(#ledFilter)" />`}
+          ${
+            ledPower &&
+            svg`<circle cx="1.3" cy="0.55" r="1.3" fill="#80ff80" filter="url(#ledFilter)" />`
+          }
         </g>
 
         <text fill="#fff">
@@ -279,20 +281,26 @@ export class ArduinoMegaElement extends LitElement {
 
         <g transform="translate(26 13.86)">
           <use xlink:href="#led-body" />
-          ${led13 &&
-          svg`<circle cx="1.3" cy="0.55" r="1.3" fill="#ff8080" filter="url(#ledFilter)" />`}
+          ${
+            led13 &&
+            svg`<circle cx="1.3" cy="0.55" r="1.3" fill="#ff8080" filter="url(#ledFilter)" />`
+          }
         </g>
 
         <g transform="translate(26 18.52)">
           <use xlink:href="#led-body" />
-          ${ledTX &&
-          svg`<circle cx="0.975" cy="0.55" r="1.3" fill="yellow" filter="url(#ledFilter)" />`}
+          ${
+            ledTX &&
+            svg`<circle cx="0.975" cy="0.55" r="1.3" fill="yellow" filter="url(#ledFilter)" />`
+          }
         </g>
 
         <g transform="translate(26 20.75)">
           <use xlink:href="#led-body" />
-          ${ledRX &&
-          svg`<circle cx="0.975" cy="0.55" r="1.3" fill="yellow" filter="url(#ledFilter)" />`}
+          ${
+            ledRX &&
+            svg`<circle cx="0.975" cy="0.55" r="1.3" fill="yellow" filter="url(#ledFilter)" />`
+          }
         </g>
 
         <text fill="#fff">

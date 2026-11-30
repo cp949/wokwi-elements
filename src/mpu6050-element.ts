@@ -122,8 +122,10 @@ export class MPU6050Element extends LitElement {
         <filter id="ledFilter" x="-0.8" y="-0.8" height="5.2" width="5.8">
           <feGaussianBlur stdDeviation="2" />
         </filter>
-        ${led1 &&
-        svg`<circle cx="13.9" cy="25.5" r="3.5" fill="#80ff80" filter="url(#ledFilter)" />`}
+        ${
+          led1 &&
+          svg`<circle cx="13.9" cy="25.5" r="3.5" fill="#80ff80" filter="url(#ledFilter)" />`
+        }
 
         <!-- PCB Pins-->
         <g fill="none" stroke="#d0ae88" stroke-width=".648px">

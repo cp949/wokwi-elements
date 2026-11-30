@@ -196,8 +196,9 @@ export class MembraneKeypadElement extends LitElement {
         />
 
         <!-- Connector -->
-        ${connector
-          ? svg`
+        ${
+          connector
+            ? svg`
             <g transform="translate(${(width - connectorWidth) / 2}, 76)">
               <rect width="${connectorWidth}" height="8" fill="url(#wires)" />
               <rect width="10.16" height="8" fill="url(#wires-marks)" />
@@ -205,7 +206,8 @@ export class MembraneKeypadElement extends LitElement {
               <rect transform="translate(0, 12)" width="${connectorWidth}" height="2.54" fill="url(#pins-female)" />
             </g>
           `
-          : null}
+            : null
+        }
 
         <!-- Blue keys -->
         <g fill="#4e90d7">
@@ -225,13 +227,15 @@ export class MembraneKeypadElement extends LitElement {
         <g fill="#e94541">
           <g>${this.renderKey(3, 0)}</g>
           <g>${this.renderKey(3, 2)}</g>
-          ${fourColumns &&
-          svg`
+          ${
+            fourColumns &&
+            svg`
               <g>${this.renderKey(0, 3)}</g>
               <g>${this.renderKey(1, 3)}</g>
               <g>${this.renderKey(2, 3)}</g>
               <g>${this.renderKey(3, 3)}</g>
-          `}
+          `
+          }
         </g>
       </svg>
     `;
