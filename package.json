@@ -20,7 +20,7 @@
     "hooks:install": "lefthook install",
     "changeset": "changeset",
     "changeset:version": "changeset version && pnpm install --lockfile-only",
-    "storybook": "turbo run storybook",
+    "storybook": "turbo run build --filter=@cp949/wokwi-elements && pnpm --filter @cp949/wokwi-elements-storybook run storybook",
     "storybook:build": "turbo run storybook:build",
     "new-element": "pnpm --filter @cp949/wokwi-elements new-element",
     "clear-cache": "node -e \"require('node:fs').rmSync('node_modules/.cache', { recursive: true, force: true })\""
