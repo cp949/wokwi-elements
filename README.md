@@ -50,6 +50,7 @@ pnpm --filter @cp949/wokwi-elements exec playwright install chromium
 | 명령                          | 검사 내용                                                                                                 |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `pnpm run test`               | 모든 공개 부품의 렌더링·핀 정보, 주요 부품의 마우스·키보드 조작 (`packages/wokwi-elements/src/*.spec.ts`) |
+| `pnpm run verify`             | `lint`, `test:lint`, `format:check`, `typecheck`, `test`, `build`를 차례로 실행                           |
 | `pnpm run test:lint`          | `oxlint`의 플러그인 규칙(lit, wc, storybook)이 위반 코드를 보고하는지 확인                                |
 | `pnpm run test:visual:docker` | 부품 기본 모습을 기준 이미지(`packages/wokwi-elements/src/__screenshots__`)와 비교                        |
 | `pnpm run test:package`       | 패키지 진입점, publint, 타입 해석(attw). 필요한 빌드를 먼저 실행                                          |
