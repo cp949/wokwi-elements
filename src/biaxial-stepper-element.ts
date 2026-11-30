@@ -240,3 +240,9 @@ export class BiaxialStepperElement extends LitElement {
     </svg>`;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-biaxial-stepper': BiaxialStepperElement;
+  }
+}

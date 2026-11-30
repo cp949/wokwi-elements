@@ -52,3 +52,9 @@ export class KS2EMDC5Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ks2e-m-dc5': KS2EMDC5Element;
+  }
+}

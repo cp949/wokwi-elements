@@ -164,3 +164,9 @@ export class RotaryDialerElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-rotary-dialer': RotaryDialerElement;
+  }
+}

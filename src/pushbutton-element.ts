@@ -203,3 +203,9 @@ export class PushbuttonElement extends LitElement {
     }
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-pushbutton': PushbuttonElement;
+  }
+}

@@ -97,3 +97,9 @@ export class Ds1307Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ds1307': Ds1307Element;
+  }
+}

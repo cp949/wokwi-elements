@@ -298,3 +298,9 @@ export class MembraneKeypadElement extends LitElement {
     }
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-membrane-keypad': MembraneKeypadElement;
+  }
+}

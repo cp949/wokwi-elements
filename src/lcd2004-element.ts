@@ -6,3 +6,9 @@ export class LCD2004Element extends LCD1602Element {
   protected numCols = 20;
   protected numRows = 4;
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-lcd2004': LCD2004Element;
+  }
+}

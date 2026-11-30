@@ -1,112 +1,29 @@
-/* eslint-disable @typescript-eslint/no-namespace */
+/* eslint-disable @typescript-eslint/no-namespace, @typescript-eslint/no-empty-object-type */
 
-import { SevenSegmentElement } from './7segment-element.js';
-import { ArduinoUnoElement } from './arduino-uno-element.js';
-import { BuzzerElement } from './buzzer-element.js';
-import { LCD1602Element } from './lcd1602-element.js';
-import { LEDElement } from './led-element.js';
-import { MembraneKeypadElement } from './membrane-keypad-element.js';
-import { NeoPixelElement } from './neopixel-element.js';
-import { NeopixelMatrixElement } from './neopixel-matrix-element.js';
-import { PotentiometerElement } from './potentiometer-element.js';
-import { PushbuttonElement } from './pushbutton-element.js';
-import { Pushbutton6mmElement } from './pushbutton-6mm-element.js';
-import { ResistorElement } from './resistor-element.js';
-import { RotaryDialerElement } from './rotary-dialer-element.js';
-import { SSD1306Element } from './ssd1306-element.js';
-import { ServoElement } from './servo-element.js';
-import { DHT22Element } from './dht22-element.js';
-import { ArduinoMegaElement } from './arduino-mega-element.js';
-import { ArduinoNanoElement } from './arduino-nano-element.js';
-import { Ds1307Element } from './ds1307-element.js';
-import { LEDRingElement } from './led-ring-element.js';
-import { SlideSwitchElement } from './slide-switch-element.js';
-import { HCSR04Element } from './hc-sr04-element.js';
-import { LCD2004Element } from './lcd2004-element.js';
-import { AnalogJoystickElement } from './analog-joystick-element.js';
-import { SlidePotentiometerElement } from './slide-potentiometer-element.js';
-import { IRReceiverElement } from './ir-receiver-element.js';
-import { IRRemoteElement } from './ir-remote-element.js';
-import { PIRMotionSensorElement } from './pir-motion-sensor-element.js';
-import { NTCTemperatureSensorElement } from './ntc-temperature-sensor-element.js';
-import { HeartBeatSensorElement } from './heart-beat-sensor-element.js';
-import { TiltSwitchElement } from './tilt-switch-element.js';
-import { FlameSensorElement } from './flame-sensor-element.js';
-import { GasSensorElement } from './gas-sensor-element.js';
-import { FranzininhoElement } from './franzininho-element.js';
-import { NanoRP2040ConnectElement } from './nano-rp2040-connect-element.js';
-import { SmallSoundSensorElement } from './small-sound-sensor-element.js';
-import { BigSoundSensorElement } from './big-sound-sensor-element.js';
-import { MPU6050Element } from './mpu6050-element.js';
-import { ESP32DevkitV1Element } from './esp32-devkit-v1-element.js';
-import { KY040Element } from './ky-040-element.js';
-import { PhotoresistorSensorElement } from './photoresistor-sensor-element.js';
-import { RGBLedElement } from './rgb-led-element.js';
-import { ILI9341Element } from './ili9341-element.js';
-import { LedBarGraphElement } from './led-bar-graph-element.js';
-import { MicrosdCardElement } from './microsd-card-element.js';
-import { DipSwitch8Element } from './dip-switch-8-element.js';
-import { StepperMotorElement } from './stepper-motor-element.js';
-import { HX711Element } from './hx711-element.js';
-import { KS2EMDC5Element } from './ks2e-m-dc5-element.js';
-import { BiaxialStepperElement } from './biaxial-stepper-element.js';
+// React JSX에서 wokwi-* 태그를 쓸 수 있게 하는 타입 선언.
+// 태그 목록은 각 부품 파일의 HTMLElementTagNameMap 선언에서 가져오므로, 부품을 추가할 때 이 파일은 고치지 않는다.
 import type React from 'react';
+// HTMLElementTagNameMap 선언이 포함되도록 부품 모듈을 불러온다(타입 전용).
+import type {} from './index.js';
 
 type WokwiElement<T> = Partial<T> & React.ClassAttributes<T>;
 
+type WokwiIntrinsicElements = {
+  [Tag in keyof HTMLElementTagNameMap as Tag extends `wokwi-${string}` ? Tag : never]: WokwiElement<
+    HTMLElementTagNameMap[Tag]
+  >;
+};
+
+// @types/react 19 이상은 React.JSX만 사용한다.
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements extends WokwiIntrinsicElements {}
+  }
+}
+
+// @types/react 18 이하의 전역 JSX 네임스페이스 호환.
 declare global {
   namespace JSX {
-    interface IntrinsicElements {
-      'wokwi-7segment': WokwiElement<SevenSegmentElement>;
-      'wokwi-arduino-uno': WokwiElement<ArduinoUnoElement>;
-      'wokwi-lcd1602': WokwiElement<LCD1602Element>;
-      'wokwi-led': WokwiElement<LEDElement>;
-      'wokwi-neopixel': WokwiElement<NeoPixelElement>;
-      'wokwi-pushbutton': WokwiElement<PushbuttonElement>;
-      'wokwi-pushbutton-6mm': WokwiElement<Pushbutton6mmElement>;
-      'wokwi-resistor': WokwiElement<ResistorElement>;
-      'wokwi-membrane-keypad': WokwiElement<MembraneKeypadElement>;
-      'wokwi-potentiometer': WokwiElement<PotentiometerElement>;
-      'wokwi-neopixel-matrix': WokwiElement<NeopixelMatrixElement>;
-      'wokwi-ssd1306': WokwiElement<SSD1306Element>;
-      'wokwi-buzzer': WokwiElement<BuzzerElement>;
-      'wokwi-rotary-dialer': WokwiElement<RotaryDialerElement>;
-      'wokwi-servo': WokwiElement<ServoElement>;
-      'wokwi-dht22': WokwiElement<DHT22Element>;
-      'wokwi-arduino-mega': WokwiElement<ArduinoMegaElement>;
-      'wokwi-arduino-nano': WokwiElement<ArduinoNanoElement>;
-      'wokwi-ds1307': WokwiElement<Ds1307Element>;
-      'wokwi-neopixel-ring': WokwiElement<LEDRingElement>;
-      'wokwi-slide-switch': WokwiElement<SlideSwitchElement>;
-      'wokwi-hc-sr04': WokwiElement<HCSR04Element>;
-      'wokwi-lcd2004': WokwiElement<LCD2004Element>;
-      'wokwi-analog-joystick': WokwiElement<AnalogJoystickElement>;
-      'wokwi-slide-potentiometer': WokwiElement<SlidePotentiometerElement>;
-      'wokwi-ir-receiver': WokwiElement<IRReceiverElement>;
-      'wokwi-ir-remote': WokwiElement<IRRemoteElement>;
-      'wokwi-pir-motion-sensor': WokwiElement<PIRMotionSensorElement>;
-      'wokwi-ntc-temperature-sensor': WokwiElement<NTCTemperatureSensorElement>;
-      'wokwi-heart-beat-sensor': WokwiElement<HeartBeatSensorElement>;
-      'wokwi-tilt-switch': WokwiElement<TiltSwitchElement>;
-      'wokwi-flame-sensor': WokwiElement<FlameSensorElement>;
-      'wokwi-gas-sensor': WokwiElement<GasSensorElement>;
-      'wokwi-franzininho': WokwiElement<FranzininhoElement>;
-      'wokwi-nano-rp2040-connect': WokwiElement<NanoRP2040ConnectElement>;
-      'wokwi-small-sound-sensor': WokwiElement<SmallSoundSensorElement>;
-      'wokwi-big-sound-sensor': WokwiElement<BigSoundSensorElement>;
-      'wokwi-mpu6050': WokwiElement<MPU6050Element>;
-      'wokwi-esp32-devkit-v1': WokwiElement<ESP32DevkitV1Element>;
-      'wokwi-ky-040': WokwiElement<KY040Element>;
-      'wokwi-photoresistor-sensor': WokwiElement<PhotoresistorSensorElement>;
-      'wokwi-rgb-led': WokwiElement<RGBLedElement>;
-      'wokwi-ili9341': WokwiElement<ILI9341Element>;
-      'wokwi-led-bar-graph': WokwiElement<LedBarGraphElement>;
-      'wokwi-microsd-card': WokwiElement<MicrosdCardElement>;
-      'wokwi-dip-switch-8': WokwiElement<DipSwitch8Element>;
-      'wokwi-stepper-motor': WokwiElement<StepperMotorElement>;
-      'wokwi-hx711': WokwiElement<HX711Element>;
-      'wokwi-ks2e-m-dc5': WokwiElement<KS2EMDC5Element>;
-      'wokwi-biaxial-stepper': WokwiElement<BiaxialStepperElement>;
-    }
+    interface IntrinsicElements extends WokwiIntrinsicElements {}
   }
 }

@@ -122,3 +122,9 @@ export class BuzzerElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-buzzer': BuzzerElement;
+  }
+}

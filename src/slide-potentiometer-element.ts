@@ -283,3 +283,9 @@ export class SlidePotentiometerElement extends LitElement {
     this.dispatchEvent(new InputEvent('input', { detail: this.value }));
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-slide-potentiometer': SlidePotentiometerElement;
+  }
+}

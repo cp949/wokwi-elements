@@ -154,3 +154,9 @@ export class DipSwitch8Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-dip-switch-8': DipSwitch8Element;
+  }
+}

@@ -111,3 +111,9 @@ export class PIRMotionSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-pir-motion-sensor': PIRMotionSensorElement;
+  }
+}

@@ -328,3 +328,9 @@ export class ArduinoNanoElement extends LitElement {
     this.up();
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-arduino-nano': ArduinoNanoElement;
+  }
+}

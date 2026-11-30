@@ -424,3 +424,9 @@ export class HX711Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-hx711': HX711Element;
+  }
+}

@@ -175,3 +175,9 @@ export class LEDRingElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-led-ring': LEDRingElement;
+  }
+}

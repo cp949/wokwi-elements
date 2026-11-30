@@ -15,10 +15,10 @@ for the element is released under a permissive license (such as
 MIT, BSD, Apache, or CC-BY), and that you give credits to the
 original authors as required.
 
-To create the element, use our hygen generator, by running:
+To create the element, use our generator (`scripts/new-element.mjs`), by running:
 
 ```
-npm run new-element --name demo
+npm run new-element -- demo
 ```
 
 Replacing `demo` with your actual element name (e.g. `led`).

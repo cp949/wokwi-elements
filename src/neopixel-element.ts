@@ -113,3 +113,9 @@ export class NeoPixelElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-neopixel': NeoPixelElement;
+  }
+}

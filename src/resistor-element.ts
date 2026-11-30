@@ -124,3 +124,9 @@ export class ResistorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-resistor': ResistorElement;
+  }
+}

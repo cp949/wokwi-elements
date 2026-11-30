@@ -218,3 +218,9 @@ export class TiltSwitchElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-tilt-switch': TiltSwitchElement;
+  }
+}

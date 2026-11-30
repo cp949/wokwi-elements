@@ -347,3 +347,9 @@ export class NanoRP2040ConnectElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-nano-rp2040-connect': NanoRP2040ConnectElement;
+  }
+}

@@ -257,3 +257,9 @@ export class SmallSoundSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-small-sound-sensor': SmallSoundSensorElement;
+  }
+}

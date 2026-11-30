@@ -310,3 +310,9 @@ export class AnalogJoystickElement extends LitElement {
     this.dispatchEvent(new InputEvent('input'));
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-analog-joystick': AnalogJoystickElement;
+  }
+}

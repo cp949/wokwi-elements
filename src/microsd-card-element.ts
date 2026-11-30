@@ -99,3 +99,9 @@ export class MicrosdCardElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-microsd-card': MicrosdCardElement;
+  }
+}

@@ -236,3 +236,9 @@ export class ESP32DevkitV1Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-esp32-devkit-v1': ESP32DevkitV1Element;
+  }
+}

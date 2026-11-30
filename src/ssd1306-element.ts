@@ -143,3 +143,9 @@ export class SSD1306Element extends LitElement {
     </div>`;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ssd1306': SSD1306Element;
+  }
+}

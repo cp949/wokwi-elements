@@ -320,3 +320,9 @@ export class StepperMotorElement extends LitElement {
     </svg>`;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-stepper-motor': StepperMotorElement;
+  }
+}

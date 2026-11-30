@@ -173,3 +173,9 @@ export class LEDElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-led': LEDElement;
+  }
+}

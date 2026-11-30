@@ -50,3 +50,9 @@ export class DHT22Element extends LitElement {
 }
 
 export { DHT22Element as Dht22Element };
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-dht22': DHT22Element;
+  }
+}

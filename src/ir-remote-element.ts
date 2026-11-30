@@ -250,3 +250,9 @@ export class IRRemoteElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ir-remote': IRRemoteElement;
+  }
+}

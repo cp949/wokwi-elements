@@ -416,3 +416,9 @@ export class ArduinoMegaElement extends LitElement {
     this.up();
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-arduino-mega': ArduinoMegaElement;
+  }
+}

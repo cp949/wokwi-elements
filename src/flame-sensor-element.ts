@@ -223,3 +223,9 @@ export class FlameSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-flame-sensor': FlameSensorElement;
+  }
+}

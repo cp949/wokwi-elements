@@ -281,3 +281,9 @@ export class KY040Element extends LitElement {
     }
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ky-040': KY040Element;
+  }
+}

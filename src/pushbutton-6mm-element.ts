@@ -242,3 +242,9 @@ export class Pushbutton6mmElement extends LitElement {
     }
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-pushbutton-6mm': Pushbutton6mmElement;
+  }
+}

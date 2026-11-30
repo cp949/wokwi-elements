@@ -186,3 +186,9 @@ export class PhotoresistorSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-photoresistor-sensor': PhotoresistorSensorElement;
+  }
+}

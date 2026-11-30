@@ -189,3 +189,9 @@ export class HeartBeatSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-heart-beat-sensor': HeartBeatSensorElement;
+  }
+}

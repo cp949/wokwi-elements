@@ -97,3 +97,9 @@ export class HCSR04Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-hc-sr04': HCSR04Element;
+  }
+}

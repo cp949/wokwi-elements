@@ -114,3 +114,9 @@ export class GasSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-gas-sensor': GasSensorElement;
+  }
+}

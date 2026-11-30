@@ -102,3 +102,9 @@ export class SlideSwitchElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-slide-switch': SlideSwitchElement;
+  }
+}

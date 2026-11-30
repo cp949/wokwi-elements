@@ -88,7 +88,7 @@ npx playwright install chromium
 The easiest way to create a new element is to run the generator:
 
 ```
-npm run new-element --name demo
+npm run new-element -- demo
 ```
 
 This will generate a new element called `demo`. It will also

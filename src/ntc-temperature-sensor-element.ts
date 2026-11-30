@@ -121,3 +121,9 @@ export class NTCTemperatureSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ntc-temperature-sensor': NTCTemperatureSensorElement;
+  }
+}

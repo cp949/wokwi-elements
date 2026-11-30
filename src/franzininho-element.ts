@@ -454,3 +454,9 @@ export class FranzininhoElement extends LitElement {
     this.up();
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-franzininho': FranzininhoElement;
+  }
+}

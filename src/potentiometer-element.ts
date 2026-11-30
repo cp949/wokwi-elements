@@ -236,3 +236,9 @@ export class PotentiometerElement extends LitElement {
     this.dispatchEvent(new InputEvent('input', { detail: this.value }));
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-potentiometer': PotentiometerElement;
+  }
+}

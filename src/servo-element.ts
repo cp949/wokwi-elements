@@ -95,3 +95,9 @@ export class ServoElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-servo': ServoElement;
+  }
+}

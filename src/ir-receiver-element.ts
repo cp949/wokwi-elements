@@ -127,3 +127,9 @@ export class IRReceiverElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ir-receiver': IRReceiverElement;
+  }
+}

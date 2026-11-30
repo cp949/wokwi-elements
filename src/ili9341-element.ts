@@ -134,3 +134,9 @@ export class ILI9341Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-ili9341': ILI9341Element;
+  }
+}

@@ -262,3 +262,9 @@ export class NeopixelMatrixElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-neopixel-matrix': NeopixelMatrixElement;
+  }
+}

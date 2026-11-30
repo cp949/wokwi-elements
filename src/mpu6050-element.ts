@@ -158,3 +158,9 @@ export class MPU6050Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-mpu6050': MPU6050Element;
+  }
+}

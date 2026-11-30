@@ -154,3 +154,9 @@ export class RGBLedElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-rgb-led': RGBLedElement;
+  }
+}

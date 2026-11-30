@@ -300,3 +300,9 @@ export class LCD1602Element extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-lcd1602': LCD1602Element;
+  }
+}

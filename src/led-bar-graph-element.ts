@@ -83,3 +83,9 @@ export class LedBarGraphElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-led-bar-graph': LedBarGraphElement;
+  }
+}

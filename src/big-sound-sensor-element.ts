@@ -310,3 +310,9 @@ export class BigSoundSensorElement extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'wokwi-big-sound-sensor': BigSoundSensorElement;
+  }
+}
