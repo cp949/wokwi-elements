@@ -21,7 +21,7 @@ const Template = ({ travelLength, value, degrees = 0 }) => html`
       .travelLength=${travelLength}
       @input=${action('input')}
       .value=${value}
-    />
+    ></wokwi-slide-potentiometer>
   </div>
 `;
 

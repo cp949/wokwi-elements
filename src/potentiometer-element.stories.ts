@@ -9,7 +9,7 @@ export default {
 
 const Template = ({ transform = '' }) => html`
   <span style="transform: ${transform}; display: inline-block;">
-    <wokwi-potentiometer @input=${action('input')} />
+    <wokwi-potentiometer @input=${action('input')}></wokwi-potentiometer>
   </span>
 `;
 

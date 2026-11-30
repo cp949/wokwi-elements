@@ -8,7 +8,7 @@
     "experimentalDecorators": true,
     "forceConsistentCasingInFileNames": true,
     "useDefineForClassFields": false,
-        "sourceMap": true,
+    "sourceMap": true,
     "declaration": true,
     "noEmitOnError": true,
     "skipLibCheck": true,

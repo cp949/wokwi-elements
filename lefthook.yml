@@ -1,0 +1,12 @@
+# 설치: npm run hooks:install
+pre-commit:
+  piped: true
+  jobs:
+    - name: eslint
+      glob: 'src/**/*.ts'
+      run: npx eslint --fix {staged_files}
+      stage_fixed: true
+    - name: prettier
+      glob: '*.{ts,mjs,js,json,md,yml}'
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
