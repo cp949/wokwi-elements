@@ -4,10 +4,16 @@ First of all, thank you for considering contributing to Wokwi Elements!
 Please go over these guidelines to ensure that your contribution lands
 successfully.
 
+## 작업 지침
+
+- 테스트는 [docs/agents/testing.md](docs/agents/testing.md)를 따릅니다.
+- 새로 쓰거나 고치는 주석과 문서는 [docs/agents/writing-styles.md](docs/agents/writing-styles.md)를 따릅니다.
+- pull request의 기준 브랜치는 `dev`입니다. 보내기 전에 `pnpm verify`를 실행합니다.
+
 ## Creating a New Element
 
 Before starting to work on a new element, please
-[file an issue](https://github.com/wokwi/wokwi-elements/issues/new/choose)
+[file an issue](https://github.com/cp949/wokwi-elements/issues/new)
 to discuss the implementation.
 
 Also, please make sure that any 3d-party graphics that you use
