@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin, GND, VCC } from './pin';
+import { ElementPin, GND, VCC } from './pin.js';
 
 @customElement('wokwi-neopixel')
 export class NeoPixelElement extends LitElement {

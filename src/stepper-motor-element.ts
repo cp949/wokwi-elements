@@ -1,7 +1,7 @@
 import { html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { mmToPix } from './utils/units';
+import { mmToPix } from './utils/units.js';
 
 /**
  * NemaSpec describes a NEMA Stepper specification (for the purpose of visualisation)

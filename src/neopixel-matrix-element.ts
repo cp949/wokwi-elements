@@ -1,8 +1,8 @@
 import { css, html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin, GND, VCC } from './pin';
-import { RGB } from './types/rgb';
-import { mmToPix } from './utils/units';
+import { ElementPin, GND, VCC } from './pin.js';
+import { RGB } from './types/rgb.js';
+import { mmToPix } from './utils/units.js';
 
 const pixelWidth = 5.66;
 const pixelHeight = 5;

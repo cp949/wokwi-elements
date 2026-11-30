@@ -1,7 +1,7 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { i2c, spi, usart } from './pin';
+import { i2c, spi, usart } from './pin.js';
 
 @customElement('wokwi-esp32-devkit-v1')
 export class ESP32DevkitV1Element extends LitElement {

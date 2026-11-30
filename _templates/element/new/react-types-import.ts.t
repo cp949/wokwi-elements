@@ -4,4 +4,4 @@ inject: true
 before: \ntype WokwiElement
 skip_if: \{ <%= h.className(name) %>Element \}
 ---
-import { <%= h.className(name) %>Element } from './<%= name %>-element';
+import { <%= h.className(name) %>Element } from './<%= name %>-element.js';

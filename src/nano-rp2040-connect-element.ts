@@ -1,7 +1,7 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { analog, spi, usart } from './pin';
+import { analog, spi, usart } from './pin.js';
 
 @customElement('wokwi-nano-rp2040-connect')
 export class NanoRP2040ConnectElement extends LitElement {

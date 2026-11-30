@@ -1,8 +1,8 @@
 import { css, html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { fontA00 } from './lcd1602-font-a00';
-import { ElementPin, i2c } from './pin';
-import { mmToPix } from './utils/units';
+import { fontA00 } from './lcd1602-font-a00.js';
+import { ElementPin, i2c } from './pin.js';
+import { mmToPix } from './utils/units.js';
 
 const charXSpacing = 3.55;
 const charYSpacing = 5.95;

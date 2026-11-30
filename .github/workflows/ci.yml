@@ -13,17 +13,17 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20, 22, 24]
+        node-version: [22, 24, 26]
 
     env:
       SAVE_PNG_PATH: ${{ github.workspace }}/renders
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
@@ -34,22 +34,39 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Check TypeScript types
+        run: npm run typecheck
+
       - name: Run tests
         run: npm run test
+
+      - name: Build npm package
+        run: npm run build
+
+      - name: Test package entry points
+        run: npm run test:package
+
+      - name: Install Chromium for browser tests
+        if: matrix.node-version == 24
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        if: matrix.node-version == 24
+        run: npm run test:browser
 
       - name: Build Storybook
         run: npm run storybook:build
 
       - name: Upload Storybook build artifacts
-        uses: actions/upload-artifact@v4
-        if: matrix.node-version == 20
+        uses: actions/upload-artifact@v7
+        if: matrix.node-version == 24
         with:
           name: storybook-build
           path: storybook-static/
 
       - name: Upload element renders
-        uses: actions/upload-artifact@v4
-        if: matrix.node-version == 20
+        uses: actions/upload-artifact@v7
+        if: matrix.node-version == 24
         with:
           name: element-renders
           path: renders/

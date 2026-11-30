@@ -1,7 +1,7 @@
 import { html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { mmToPix } from './utils/units';
+import { mmToPix } from './utils/units.js';
 
 type HandShape = 'arrow' | 'plain' | 'ornate';
 type HandDesc = { xOff: number; yOff: number; path: string };

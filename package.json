@@ -4,6 +4,48 @@
   "main": "dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "node": {
+        "import": {
+          "types": "./dist/esm/node-entry.d.ts",
+          "default": "./dist/esm/node-entry.js"
+        },
+        "default": "./dist/cjs/index.js"
+      },
+      "default": "./dist/esm/index.js"
+    },
+    "./components/utils/*": null,
+    "./components/*": {
+      "node": "./dist/cjs/*-element.js",
+      "default": "./dist/esm/*-element.js"
+    },
+    "./dist/cjs": "./dist/cjs/index.js",
+    "./dist/cjs/*.d.ts": "./dist/cjs/*.d.ts",
+    "./dist/cjs/*.js": "./dist/cjs/*.js",
+    "./dist/cjs/*": "./dist/cjs/*.js",
+    "./dist/esm": {
+      "node": "./dist/cjs/index.js",
+      "default": "./dist/esm/index.js"
+    },
+    "./dist/esm/node-entry": "./dist/esm/node-entry.js",
+    "./dist/esm/node-entry.js": "./dist/esm/node-entry.js",
+    "./dist/esm/node-entry.d.ts": "./dist/esm/node-entry.d.ts",
+    "./dist/esm/package.json": "./dist/esm/package.json",
+    "./dist/esm/*.d.ts": {
+      "node": "./dist/cjs/*.d.ts",
+      "default": "./dist/esm/*.d.ts"
+    },
+    "./dist/esm/*.js": {
+      "node": "./dist/cjs/*.js",
+      "default": "./dist/esm/*.js"
+    },
+    "./dist/esm/*": {
+      "node": "./dist/cjs/*.js",
+      "default": "./dist/esm/*.js"
+    },
+    "./*": "./*"
+  },
   "repository": "https://github.com/wokwi/wokwi-elements",
   "author": "Uri Shaked <uri@urishaked.com>",
   "license": "MIT",
@@ -14,32 +56,29 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@babel/core": "^7.15.0",
-    "@babel/runtime": "^7.15.3",
+    "@eslint/js": "^10.0.1",
     "@lit-labs/ssr": "^3.3.1",
-    "@rollup/plugin-commonjs": "^28.0.6",
-    "@rollup/plugin-node-resolve": "^16.0.1",
-    "@storybook/addon-docs": "10.4.6",
-    "@storybook/web-components": "^10.4.6",
-    "@storybook/web-components-vite": "^10.4.6",
-    "@typescript-eslint/eslint-plugin": "^8.39.0",
-    "@typescript-eslint/parser": "^8.39.0",
-    "babel-loader": "^9.1.0",
-    "eslint": "^8.27.0",
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/web-components": "10.6.9",
+    "@storybook/web-components-vite": "10.6.9",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-json": "^4.0.1",
-    "eslint-plugin-prettier": "^5.5.4",
-    "eslint-plugin-storybook": "^10.4.6",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-storybook": "^10.6.9",
+    "globals": "^17.14.0",
     "husky": "^8.0.0",
     "hygen": "^6.1.0",
     "lint-staged": "^10.2.11",
+    "playwright": "^1.65.1",
     "prettier": "^3.5.3",
     "react-is": "^16.13.1",
     "rimraf": "^3.0.2",
-    "rollup": "^4.59.0",
-    "sharp": "^0.35.4",
-    "terser": "^5.43.1",
+    "sharp": "^0.35.6",
+    "storybook": "10.6.9",
     "typescript": "^5.9.0",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.3.5",
     "vitest": "^4.1.12",
     "web-component-analyzer": "^2.0.0"
   },
@@ -48,11 +87,15 @@
     "lit": "^3.0.0"
   },
   "scripts": {
-    "build": "rimraf dist && tsc --sourceMap false && tsc -m esnext --outDir dist/esm --sourceMap false && rollup -c rollup.config.mjs && terser -c -m -o dist/wokwi-elements.bundle.min.js dist/wokwi-elements.bundle.js",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "lint": "eslint src/**/*.ts",
-    "prepare": "husky install && npm run build",
+    "build": "rimraf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.build.json -m esnext --outDir dist/esm && node -e \"require('node:fs').cpSync('packaging/esm', 'dist/esm', { recursive: true })\" && vite build --config vite.lib.config.mjs",
+    "test": "vitest run --dir src",
+    "test:watch": "vitest --dir src",
+    "test:browser": "node --test tests/browser.mjs",
+    "test:package": "node --test tests/package.mjs && tsc --noEmit --strict --target es2022 --module nodenext tests/package-types.mts",
+    "lint": "eslint \"src/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "hooks:install": "husky install",
+    "prepack": "npm run build",
     "analyze-components": "web-component-analyzer analyze src/*-element.ts --outFile custom-elements.json",
     "storybook": "npm run analyze-components && storybook dev -p 6006",
     "storybook:build": "npm run analyze-components && storybook build",

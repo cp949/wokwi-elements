@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ElementPin } from './pin';
+import { ElementPin } from './pin.js';
 
 @customElement('wokwi-dht22')
 export class DHT22Element extends LitElement {
@@ -48,3 +48,5 @@ export class DHT22Element extends LitElement {
     `;
   }
 }
+
+export { DHT22Element as Dht22Element };

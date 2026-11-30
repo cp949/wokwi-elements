@@ -1,6 +1,6 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
-import { ElementPin } from '../pin';
+import { ElementPin } from '../pin.js';
 
 export interface ElementWithPinInfo extends Element {
   pinInfo?: ElementPin[];

@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { analog, ElementPin, GND, VCC } from './pin';
+import { analog, ElementPin, GND, VCC } from './pin.js';
 
 @customElement('wokwi-ntc-temperature-sensor')
 export class NTCTemperatureSensorElement extends LitElement {

@@ -59,7 +59,8 @@ Please make sure to follow these guidelines when working on your new element:
 
 5. Create a storybook story for each element configuration. For example, check the [LCD1602
    stories](src/lcd1602-element.stories.ts)
-6. Your commit messages should follow the [conventional commits
+6. 배포 대상 TypeScript 파일의 상대 import와 export에는 실행 시 생성될 `.js` 확장자를 붙입니다.
+7. Your commit messages should follow the [conventional commits
    standard](https://www.conventionalcommits.org/), e.g.:
    `feat: add neopixel element`
 

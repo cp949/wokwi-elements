@@ -1,4 +1,4 @@
-import { calculateBoundingRect } from './geometry';
+import { calculateBoundingRect } from './geometry.js';
 
 export function getScreenCTM(
   target: SVGGraphicsElement,

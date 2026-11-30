@@ -1,6 +1,6 @@
 import { css, html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin, spi } from './pin';
+import { ElementPin, spi } from './pin.js';
 
 @customElement('wokwi-ili9341')
 export class ILI9341Element extends LitElement {

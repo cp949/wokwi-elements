@@ -1,7 +1,7 @@
 import { css, html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { GND, VCC } from './pin';
+import { GND, VCC } from './pin.js';
 
 @customElement('wokwi-ky-040')
 export class KY040Element extends LitElement {

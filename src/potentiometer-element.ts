@@ -1,9 +1,9 @@
 import { css, html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { styleMap } from 'lit/directives/style-map.js';
-import { analog, ElementPin } from './pin';
-import { clamp } from './utils/clamp';
-import { getScreenCTM } from './utils/ctm-workaround';
+import { analog, ElementPin } from './pin.js';
+import { clamp } from './utils/clamp.js';
+import { getScreenCTM } from './utils/ctm-workaround.js';
 
 const knobCenter = {
   x: 9.91,
@@ -71,7 +71,7 @@ export class PotentiometerElement extends LitElement {
     const knobDeg = (this.endDegree - this.startDegree) * percent + this.startDegree;
 
     return html`<svg
-      role="slider"
+      aria-hidden="true"
       width="20mm"
       height="20mm"
       version="1.1"
@@ -141,6 +141,7 @@ export class PotentiometerElement extends LitElement {
       <input
         tabindex="0"
         type="range"
+        aria-label="Potentiometer"
         class="hide-input"
         max="${this.max}"
         min="${this.min}"

@@ -1,7 +1,7 @@
 import { css, html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from './pin';
-import { mmToPix } from './utils/units';
+import { ElementPin } from './pin.js';
+import { mmToPix } from './utils/units.js';
 
 @customElement('wokwi-7segment')
 export class SevenSegmentElement extends LitElement {

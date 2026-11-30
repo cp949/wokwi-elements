@@ -1,8 +1,8 @@
 import { html, LitElement, svg, css } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
-import { pinsFemalePattern } from './patterns/pins-female';
-import { analog, ElementPin, i2c, spi } from './pin';
-import { SPACE_KEYS } from './utils/keys';
+import { pinsFemalePattern } from './patterns/pins-female.js';
+import { analog, ElementPin, i2c, spi } from './pin.js';
+import { SPACE_KEYS } from './utils/keys.js';
 
 @customElement('wokwi-franzininho')
 export class FranzininhoElement extends LitElement {

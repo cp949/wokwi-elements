@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ElementPin } from './pin';
+import { ElementPin } from './pin.js';
 
 @customElement('wokwi-hc-sr04')
 export class HCSR04Element extends LitElement {

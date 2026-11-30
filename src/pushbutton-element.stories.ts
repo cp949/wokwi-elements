@@ -1,6 +1,9 @@
 import type { StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
+import { createRef, ref } from 'lit/directives/ref.js';
 import { action } from 'storybook/actions';
+import type { LEDElement } from './led-element';
+import './led-element';
 import './pushbutton-element';
 
 interface PushbuttonArgs {
@@ -69,6 +72,26 @@ export const RedWithLongLabel: Story = {
   args: {
     color: 'red',
     label: 'I have a really long label...',
+  },
+};
+
+export const ButtonWithLED: Story = {
+  render: () => {
+    const led = createRef<LEDElement>();
+    const setLED = (value: boolean) => {
+      if (led.value) {
+        led.value.value = value;
+      }
+    };
+
+    return html`
+      <wokwi-pushbutton
+        label="LED"
+        @button-press=${() => setLED(true)}
+        @button-release=${() => setLED(false)}
+      ></wokwi-pushbutton>
+      <wokwi-led ${ref(led)} color="green"></wokwi-led>
+    `;
   },
 };
 

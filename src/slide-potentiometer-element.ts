@@ -1,9 +1,9 @@
 import { css, html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { analog, ElementPin } from './pin';
-import { clamp } from './utils/clamp';
-import { getScreenCTM } from './utils/ctm-workaround';
-import { mmToPix } from './utils/units';
+import { analog, ElementPin } from './pin.js';
+import { clamp } from './utils/clamp.js';
+import { getScreenCTM } from './utils/ctm-workaround.js';
+import { mmToPix } from './utils/units.js';
 
 @customElement('wokwi-slide-potentiometer')
 export class SlidePotentiometerElement extends LitElement {

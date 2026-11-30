@@ -1,7 +1,7 @@
 import { css, html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from './pin';
-import { ctrlCmdPressed, SPACE_KEYS } from './utils/keys';
+import { ElementPin } from './pin.js';
+import { ctrlCmdPressed, SPACE_KEYS } from './utils/keys.js';
 
 @customElement('wokwi-pushbutton-6mm')
 export class Pushbutton6mmElement extends LitElement {

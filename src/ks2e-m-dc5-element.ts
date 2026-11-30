@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ElementPin } from './pin';
+import { ElementPin } from './pin.js';
 
 const y1Pos = 5.1;
 const y2Pos = 32.7;

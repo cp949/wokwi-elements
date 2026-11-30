@@ -1,7 +1,7 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from './pin';
-import { mmToPix } from './utils/units';
+import { ElementPin } from './pin.js';
+import { mmToPix } from './utils/units.js';
 
 const segments = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const mm = mmToPix;

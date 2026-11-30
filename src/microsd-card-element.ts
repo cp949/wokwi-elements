@@ -1,7 +1,7 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { spi } from './pin';
+import { spi } from './pin.js';
 
 @customElement('wokwi-microsd-card')
 export class MicrosdCardElement extends LitElement {

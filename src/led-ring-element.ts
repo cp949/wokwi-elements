@@ -1,8 +1,8 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from './pin';
-import { RGB } from './types/rgb';
-import { mmToPix } from './utils/units';
+import { ElementPin } from './pin.js';
+import { RGB } from './types/rgb.js';
+import { mmToPix } from './utils/units.js';
 
 const pinHeight = 3;
 const pcbWidth = 6;

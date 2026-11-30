@@ -1,8 +1,8 @@
 import { css, html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { pinsFemalePattern } from './patterns/pins-female';
-import { ElementPin } from './pin';
-import { SPACE_KEYS } from './utils/keys';
+import { pinsFemalePattern } from './patterns/pins-female.js';
+import { ElementPin } from './pin.js';
+import { SPACE_KEYS } from './utils/keys.js';
 
 const rowPositions = [10.7, 25, 39.3, 53.6];
 const columnPositions = [7, 22, 37, 52];

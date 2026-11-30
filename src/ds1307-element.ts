@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ElementPin, GND, i2c, VCC } from './pin';
+import { ElementPin, GND, i2c, VCC } from './pin.js';
 
 @customElement('wokwi-ds1307')
 export class Ds1307Element extends LitElement {

@@ -1,6 +1,6 @@
 import { css, html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin, GND, VCC } from './pin';
+import { ElementPin, GND, VCC } from './pin.js';
 
 @customElement('wokwi-hx711')
 export class HX711Element extends LitElement {

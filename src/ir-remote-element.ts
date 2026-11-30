@@ -1,6 +1,6 @@
 import { css, html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { SPACE_KEYS } from './utils/keys';
+import { SPACE_KEYS } from './utils/keys.js';
 
 const irKeyCodes: { [key: string]: number } = {
   power: 0xa2,

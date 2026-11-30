@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { ElementPin, GND, VCC } from './pin';
+import { ElementPin, GND, VCC } from './pin.js';
 
 @customElement('wokwi-heart-beat-sensor')
 export class HeartBeatSensorElement extends LitElement {

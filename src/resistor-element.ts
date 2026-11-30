@@ -1,6 +1,6 @@
 import { css, html, LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ElementPin } from './pin';
+import { ElementPin } from './pin.js';
 
 const bandColors: { [key: number]: string } = {
   [-2]: '#C3C7C0', // Silver

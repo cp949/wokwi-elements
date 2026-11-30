@@ -1,7 +1,7 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { GND, i2c, VCC } from './pin';
+import { GND, i2c, VCC } from './pin.js';
 
 @customElement('wokwi-mpu6050')
 export class MPU6050Element extends LitElement {

@@ -19,7 +19,7 @@ async function getSavePath() {
   if (!path) {
     return;
   }
-  mkdir(path, { recursive: true });
+  await mkdir(path, { recursive: true });
   return path;
 }
 

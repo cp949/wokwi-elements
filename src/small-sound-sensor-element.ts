@@ -1,7 +1,7 @@
 import { html, LitElement, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ElementPin } from '.';
-import { GND, VCC } from './pin';
+import { GND, VCC } from './pin.js';
 
 @customElement('wokwi-small-sound-sensor')
 export class SmallSoundSensorElement extends LitElement {
