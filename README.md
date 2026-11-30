@@ -55,7 +55,7 @@ npm ci
 ```
 
 로컬 개발 기준은 Node.js 24이며, CI는 Node.js 22·24·26에서 실행합니다.
-`npm ci` 시 lefthook이 Git pre-commit 훅(ESLint, oxfmt)을 자동 설치합니다. 설치하지 않으려면 `LEFTHOOK=0 npm ci`로 설치합니다.
+`npm ci` 시 lefthook이 Git pre-commit 훅(oxlint, oxfmt)을 자동 설치합니다. 설치하지 않으려면 `LEFTHOOK=0 npm ci`로 설치합니다.
 배포용 파일을 생성하려면 `npm run build`를 실행합니다. `npm pack`과 `npm publish`도 패키징 전에 빌드합니다.
 
 Then start storybook:
@@ -79,12 +79,16 @@ npx playwright install chromium
 | 명령                                    | 검사 내용                                                                         |
 | --------------------------------------- | --------------------------------------------------------------------------------- |
 | `npm test`                              | 모든 공개 부품의 렌더링·핀 정보, 주요 부품의 마우스·키보드 조작 (`src/*.spec.ts`) |
+| `npm run test:lint`                     | `oxlint`의 플러그인 규칙(lit, wc, storybook)이 위반 코드를 보고하는지 확인        |
 | `npm run test:visual:docker`            | 부품 기본 모습을 기준 이미지(`src/__screenshots__`)와 비교                        |
 | `npm run build && npm run test:package` | 패키지 진입점, publint, 타입 해석(attw)                                           |
 | `npm run build && npm run test:browser` | 배포용 IIFE 번들의 부품 등록과 렌더링                                             |
 
 시각 테스트는 폰트에 따라 결과가 달라지므로 CI와 같은 Playwright Docker 이미지에서 실행합니다(Docker 필요).
 부품 모습을 의도적으로 바꿨다면 `npm run test:visual:docker -- --update`로 기준 이미지를 갱신하고 함께 커밋합니다.
+
+lint는 `oxlint`, 포맷은 `oxfmt`를 사용합니다. lit·wc·storybook 규칙은 ESLint 플러그인을 `oxlint`의 JS 플러그인으로 실행합니다.
+JS 플러그인은 alpha라서 `oxlint`를 올릴 때는 `npm run test:lint`를 실행합니다. `eslint` 패키지는 이 플러그인들의 peer dependency로 설치됩니다.
 
 ## 릴리스
 

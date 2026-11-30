@@ -4,5 +4,7 @@
   "useTabs": false,
   "printWidth": 100,
   "singleQuote": true,
-  "sortPackageJson": false
+  "sortPackageJson": false,
+  // lint 규칙 검사용 위반 코드는 포맷하면 위반이 사라질 수 있다.
+  "ignorePatterns": ["tests/fixtures/lint/**"]
 }
