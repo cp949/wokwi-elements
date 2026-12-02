@@ -190,6 +190,8 @@ for (const pin of led.pinInfo) {
 ### 구동기와 기타
 
 - `wokwi-servo`
+- `wokwi-28byj-48`
+- `wokwi-uln2003`
 - `wokwi-stepper-motor`
 - `wokwi-biaxial-stepper`
 - `wokwi-buzzer`

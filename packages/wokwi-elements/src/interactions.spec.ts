@@ -4,6 +4,7 @@ import { LEDElement } from './led-element.js';
 import { PotentiometerElement } from './potentiometer-element.js';
 import { PushbuttonElement } from './pushbutton-element.js';
 import { SSD1306Element } from './ssd1306-element.js';
+import { mountElement } from './utils/test-elements.js';
 
 async function mount<T extends HTMLElement & { updateComplete: Promise<boolean> }>(element: T) {
   document.body.append(element);
@@ -83,5 +84,28 @@ describe('wokwi-potentiometer', () => {
 
     expect(element.value).toBe(before + 1);
     await expect.element(slider).toHaveValue(String(before + 1));
+  });
+});
+
+describe('모터 부품', () => {
+  // 핀 이름과 순서는 모터 연결 코드가 쓰는 외부 계약이다. elements.spec.ts는 이름의 고유성만 본다.
+  it('wokwi-uln2003과 wokwi-28byj-48은 모터 연결 코드가 쓰는 핀 이름을 그 순서로 낸다', async () => {
+    const uln2003 = await mountElement('wokwi-uln2003');
+    const motor = await mountElement('wokwi-28byj-48');
+
+    expect(uln2003.element.pinInfo?.map((p) => p.name)).toEqual([
+      'IN1',
+      'IN2',
+      'IN3',
+      'IN4',
+      'VCC',
+      'GND',
+      'M1',
+      'M2',
+      'M3',
+      'M4',
+      'M5',
+    ]);
+    expect(motor.element.pinInfo?.map((p) => p.name)).toEqual(['1', '2', '3', '4', '5']);
   });
 });

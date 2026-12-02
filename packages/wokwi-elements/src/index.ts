@@ -1,4 +1,5 @@
 import './react-types.js';
+export { Byj48Element } from './28byj-48-element.js';
 export { SevenSegmentElement } from './7segment-element.js';
 export { AnalogJoystickElement } from './analog-joystick-element.js';
 export { ArduinoMegaElement } from './arduino-mega-element.js';
@@ -52,3 +53,4 @@ export { SmallSoundSensorElement } from './small-sound-sensor-element.js';
 export { SSD1306Element } from './ssd1306-element.js';
 export { StepperMotorElement } from './stepper-motor-element.js';
 export { TiltSwitchElement } from './tilt-switch-element.js';
+export { Uln2003Element } from './uln2003-element.js';
