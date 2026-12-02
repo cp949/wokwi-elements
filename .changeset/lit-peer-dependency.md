@@ -1,5 +1,5 @@
 ---
-'@cp949/wokwi-elements': major
+'@cp949/wokwi-elements': minor
 ---
 
 `lit`을 `dependencies`에서 `peerDependencies`(`^3.0.0`)로 옮깁니다. 소비자 프로젝트와 이 패키지가 같은 `lit` 인스턴스를 쓰게 하려는 변경입니다.
