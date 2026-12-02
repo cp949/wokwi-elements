@@ -108,4 +108,30 @@ describe('모터 부품', () => {
     ]);
     expect(motor.element.pinInfo?.map((p) => p.name)).toEqual(['1', '2', '3', '4', '5']);
   });
+
+  it('wokwi-l298n은 모터 연결 코드가 쓰는 핀 이름을 그 순서로 낸다', async () => {
+    const l298n = await mountElement('wokwi-l298n');
+
+    expect(l298n.element.pinInfo?.map((p) => p.name)).toEqual([
+      '12V',
+      'GND',
+      '5V',
+      'ENA',
+      'IN1',
+      'IN2',
+      'IN3',
+      'IN4',
+      'ENB',
+      'OUT1',
+      'OUT2',
+      'OUT3',
+      'OUT4',
+    ]);
+  });
+
+  it('wokwi-dc-motor는 모터 연결 코드가 쓰는 핀 이름을 그 순서로 낸다', async () => {
+    const motor = await mountElement('wokwi-dc-motor');
+
+    expect(motor.element.pinInfo?.map((p) => p.name)).toEqual(['1', '2']);
+  });
 });
