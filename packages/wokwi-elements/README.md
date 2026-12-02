@@ -17,12 +17,14 @@ CommonJS 코드에서는 Node.js의 `require(esm)` 지원으로 `require('@cp949
 ## 설치
 
 ```sh
-npm install @cp949/wokwi-elements
+npm install @cp949/wokwi-elements lit
 ```
 
 ```sh
-pnpm add @cp949/wokwi-elements
+pnpm add @cp949/wokwi-elements lit
 ```
+
+`lit`은 peer 의존성이다. 앱과 이 패키지가 `lit` 인스턴스를 하나만 쓰도록 앱이 직접 설치한다. 번들 파일(CDN)을 쓰면 `lit`이 필요 없다.
 
 ## 사용법
 

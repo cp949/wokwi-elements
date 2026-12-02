@@ -52,6 +52,7 @@
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@types/node": "^22.20.7",
     "@vitest/browser-playwright": "^5.1.2",
+    "lit": "^3.0.0",
     "playwright": "^1.65.1",
     "publint": "^0.3.25",
     "typescript": "7.0.2",
@@ -59,7 +60,9 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@types/react": ">=19",
+    "@types/react": ">=19"
+  },
+  "peerDependencies": {
     "lit": "^3.0.0"
   },
   "scripts": {

@@ -243,9 +243,6 @@ importers:
       '@types/react':
         specifier: '>=19'
         version: 19.3.3
-      lit:
-        specifier: ^3.0.0
-        version: 3.3.3
     devDependencies:
       '@arethetypeswrong/cli':
         specifier: ^0.18.5
@@ -259,6 +256,9 @@ importers:
       '@vitest/browser-playwright':
         specifier: ^5.1.2
         version: 5.1.2(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.1)(yaml@2.9.1))(vitest@5.1.2)
+      lit:
+        specifier: ^3.0.0
+        version: 3.3.3
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
