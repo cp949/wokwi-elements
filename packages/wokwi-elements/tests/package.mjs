@@ -71,7 +71,7 @@ test('package.json은 공개하고 CDN 번들은 파일로만 배포한다', () 
   }
 });
 
-test('custom-elements.json에 공개 부품 54개의 태그와 속성이 있다', () => {
+test('custom-elements.json에 공개 부품 55개의 태그와 속성이 있다', () => {
   const manifest = require('@cp949/wokwi-elements/custom-elements.json');
   // package.json의 customElements 필드(IDE·도구가 읽는 경로)와 exports 경로가 같은 파일이어야 한다.
   const { customElements: manifestPath } = require('@cp949/wokwi-elements/package.json');
@@ -82,7 +82,7 @@ test('custom-elements.json에 공개 부품 54개의 태그와 속성이 있다'
   const elements = manifest.modules
     .flatMap((module) => module.declarations ?? [])
     .filter((declaration) => declaration.customElement);
-  assert.equal(elements.length, 54);
+  assert.equal(elements.length, 55);
   const led = elements.find((element) => element.tagName === 'wokwi-led');
   assert.ok(led.attributes.some((attribute) => attribute.name === 'color'));
 });

@@ -1,6 +1,7 @@
 import './react-types.js';
 export { Byj48Element } from './28byj-48-element.js';
 export { SevenSegmentElement } from './7segment-element.js';
+export { A4988Element } from './a4988-element.js';
 export { AnalogJoystickElement } from './analog-joystick-element.js';
 export { ArduinoMegaElement } from './arduino-mega-element.js';
 export { ArduinoNanoElement } from './arduino-nano-element.js';

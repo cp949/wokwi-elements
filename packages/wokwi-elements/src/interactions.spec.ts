@@ -134,4 +134,27 @@ describe('모터 부품', () => {
 
     expect(motor.element.pinInfo?.map((p) => p.name)).toEqual(['1', '2']);
   });
+
+  it('wokwi-a4988은 모터 연결 코드가 쓰는 핀 이름을 그 순서로 낸다', async () => {
+    const a4988 = await mountElement('wokwi-a4988');
+
+    expect(a4988.element.pinInfo?.map((p) => p.name)).toEqual([
+      'EN',
+      'MS1',
+      'MS2',
+      'MS3',
+      'RST',
+      'SLP',
+      'STEP',
+      'DIR',
+      'VMOT',
+      'GND',
+      '1A',
+      '1B',
+      '2A',
+      '2B',
+      'VDD',
+      'GND.2',
+    ]);
+  });
 });

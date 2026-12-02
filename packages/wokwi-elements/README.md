@@ -196,6 +196,7 @@ for (const pin of led.pinInfo) {
 - `wokwi-uln2003`
 - `wokwi-l298n`
 - `wokwi-dc-motor`
+- `wokwi-a4988`
 - `wokwi-stepper-motor`
 - `wokwi-biaxial-stepper`
 - `wokwi-buzzer`
