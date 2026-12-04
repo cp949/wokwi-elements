@@ -1,5 +1,13 @@
 # @cp949/wokwi-elements
 
+## 2.3.1
+
+### Patch Changes
+
+- a47876f: `wokwi-arduino-mega`의 PCB 기본 색을 중국산 변형의 파랑(`#2b6b99`)에서 정품 Mega 2560 R3의 청록(`#0e8a8b`)으로 바꾼다. 요소 크기, 핀, 속성은 그대로다.
+- d91259e: `wokwi-arduino-nano`의 PCB 기본 색과 이에 맞춘 라벨 글자 색을 `#1b7e84`에서 `#0e8a8b`로 바꾼다. uno, mega와 같은 청록이다. 요소 크기, 핀, 속성은 그대로다.
+- a71e60b: `wokwi-arduino-uno`의 PCB 기본 색을 중국산 변형의 파랑(`#2b6b99`)에서 정품 Uno R3의 청록(`#0e8a8b`)으로 바꾼다. 요소 크기, 핀, 속성은 그대로다.
+
 ## 2.3.0
 
 ### Minor Changes
