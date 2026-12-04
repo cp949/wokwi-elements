@@ -140,7 +140,7 @@ export class ArduinoNanoElement extends LitElement {
 
         <!-- PCB -->
         <g id="pcb" fill="#fff">
-          <rect width="43.5" height="17.8" x="0" y="0" fill="#1b7e84" />
+          <rect width="43.5" height="17.8" x="0" y="0" fill="#0e8a8b" />
           <circle cx="1" cy="1" r=".889" />
           <circle cx="42.42" cy="1" r=".889" />
           <circle cx="42.42" cy="16.6" r=".889" />
@@ -151,7 +151,7 @@ export class ArduinoNanoElement extends LitElement {
         <g id="silkscreen" fill="#eee" text-anchor="middle">
           <rect x="30.48" y="0" width="2.54" height="3.2" />
           <rect x="35.56" y="14.6" width="2.54" height="3.2" />
-          <g fill="#1b7e84" transform="translate(1.27 1.27)">
+          <g fill="#0e8a8b" transform="translate(1.27 1.27)">
             <circle r=".85" cx="30.48" />
             <circle r=".85" cx="35.56" cy="15.24" />
           </g>
@@ -167,7 +167,7 @@ export class ArduinoNanoElement extends LitElement {
             <text x="22.86">D4</text>
             <text x="25.4">D3</text>
             <text x="27.94">D2</text>
-            <text x="30.48" fill="#1b7e84">GND</text>
+            <text x="30.48" fill="#0e8a8b">GND</text>
             <text x="33.02">RST</text>
             <text x="35.56" font-size="200%">↓</text>
             <text x="35.56" y="1">RX0</text>
@@ -188,7 +188,7 @@ export class ArduinoNanoElement extends LitElement {
             <text x="27.94">A7</text>
             <text x="30.48">5V</text>
             <text x="33.02">RST</text>
-            <text x="35.56" fill="#1b7e84">GND</text>
+            <text x="35.56" fill="#0e8a8b">GND</text>
             <text x="38.1">VIN</text>
           </g>
           <g transform="rotate(90)">
