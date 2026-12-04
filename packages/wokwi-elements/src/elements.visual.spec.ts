@@ -11,6 +11,11 @@ afterEach(() => {
 describe('공개 부품 기본 모습', () => {
   it.each(publicElements)('$tag', async ({ tag }) => {
     const { wrapper } = await mountElement(tag);
-    await expect.element(page.elementLocator(wrapper)).toMatchScreenshot(tag);
+    // 기본 threshold(0.1)는 파랑과 청록 같은 색 변경을 같은 색으로 본다.
+    // 폰트가 고정된 Docker에서만 돌아 결과가 일정하므로 색 차이를 허용하지 않는다.
+    await expect.element(page.elementLocator(wrapper)).toMatchScreenshot(tag, {
+      comparatorName: 'pixelmatch',
+      comparatorOptions: { threshold: 0 },
+    });
   });
 });
