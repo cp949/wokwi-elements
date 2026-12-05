@@ -142,6 +142,7 @@ for (const pin of led.pinInfo) {
 - `wokwi-arduino-mega`
 - `wokwi-esp32-devkit-v1`
 - `wokwi-nano-rp2040-connect`
+- `wokwi-pi-pico`
 - `wokwi-franzininho`
 
 ### 입력

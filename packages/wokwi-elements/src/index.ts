@@ -41,6 +41,7 @@ export { NeoPixelElement } from './neopixel-element.js';
 export { NeopixelMatrixElement } from './neopixel-matrix-element.js';
 export { NTCTemperatureSensorElement } from './ntc-temperature-sensor-element.js';
 export { PhotoresistorSensorElement } from './photoresistor-sensor-element.js';
+export { PiPicoElement } from './pi-pico-element.js';
 export type { ElementPin, PinSignalInfo } from './pin.js';
 export { PIRMotionSensorElement } from './pir-motion-sensor-element.js';
 export { PotentiometerElement } from './potentiometer-element.js';
