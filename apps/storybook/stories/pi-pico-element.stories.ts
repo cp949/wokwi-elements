@@ -6,6 +6,10 @@ export default {
   component: 'wokwi-pi-pico',
 };
 
-const Template = () => html`<wokwi-pi-pico></wokwi-pi-pico>`;
+const Template = ({ led }: { led: boolean }) => html`<wokwi-pi-pico ?led=${led}></wokwi-pi-pico>`;
 
 export const Default = Template.bind({});
+Default.args = { led: false };
+
+export const LedOn = Template.bind({});
+LedOn.args = { led: true };

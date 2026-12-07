@@ -275,4 +275,17 @@ describe('wokwi-pi-pico', () => {
     expect(signalsOf('AGND')).toEqual([{ type: 'power', signal: 'GND' }]);
     expect(signalsOf('VSYS')).toEqual([]);
   });
+
+  it('led 속성을 켜면 보드 LED에 빛을 그리고 끄면 지운다', async () => {
+    const { element } = await mountElement('wokwi-pi-pico');
+    const glow = () => element.shadowRoot?.querySelector('circle[filter="url(#ledFilter)"]');
+
+    expect(glow()).toBeNull();
+    element.setAttribute('led', '');
+    await element.updateComplete;
+    expect(glow()).not.toBeNull();
+    element.removeAttribute('led');
+    await element.updateComplete;
+    expect(glow()).toBeNull();
+  });
 });
