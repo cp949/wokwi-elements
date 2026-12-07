@@ -172,8 +172,8 @@ export class PiPicoElement extends LitElement {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <filter id="ledFilter" x="-0.8" y="-0.8" height="2.6" width="2.6">
-            <feGaussianBlur stdDeviation="1.2" />
+          <filter id="ledFilter" x="-1" y="-1" height="3" width="3">
+            <feGaussianBlur stdDeviation="2" />
           </filter>
         </defs>
 
@@ -229,19 +229,19 @@ export class PiPicoElement extends LitElement {
           <circle cx="45.4" cy="52.9" r="3.6" fill="#2b2b2b" />
         </g>
 
-        <!-- 보드 LED(GP25). 켜지면 초록 빛을 번지게 그린다 -->
+        <!-- 보드 LED(GP25). 켜지면 빛을 먼저 번지게 그리고 그 위에 밝은 LED를 그린다 -->
+        ${
+          this.led &&
+          svg`<circle cx="26" cy="32.6" r="7" fill="#b8ff9e" filter="url(#ledFilter)" />`
+        }
         <rect
           x="23"
           y="31"
           width="6"
           height="3.2"
           rx="0.5"
-          fill="${this.led ? '#b6ffb0' : '#cfd8c7'}"
+          fill="${this.led ? '#f2fff0' : '#cfd8c7'}"
         />
-        ${
-          this.led &&
-          svg`<circle cx="26" cy="32.6" r="4" fill="#5dff5d" opacity="0.8" filter="url(#ledFilter)" />`
-        }
 
         <!-- RP2040 칩 -->
         <rect
