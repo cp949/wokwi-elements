@@ -1,5 +1,5 @@
 import { css, html, LitElement, svg } from 'lit';
-import { customElement } from 'lit/decorators.js';
+import { customElement, property } from 'lit/decorators.js';
 import { analog, type ElementPin, i2c, type PinSignalInfo, spi, usart, GND, VCC } from './pin.js';
 
 // 핀 이름과 신호의 출처는 공식 Pico 핀 배치 PDF(RP-008309-DS-1-Pico-R3-A4-Pinout)와
@@ -130,9 +130,12 @@ const CHIP_CENTER_X = 98.3;
  *
  * 핀은 40개다. 위 줄이 물리 핀 40에서 21(왼쪽에서 오른쪽), 아래 줄이 물리 핀 1에서 20이다.
  * `ElementPin.number`는 물리 핀 번호다. GND 핀은 물리 번호 순서로 `GND.1`에서 `GND.7`이다.
+ * `led`는 보드 LED(GP25)의 켜짐이다. 핀 값을 이 속성에 넣는 일은 쓰는 쪽이 맡는다.
  */
 @customElement('wokwi-pi-pico')
 export class PiPicoElement extends LitElement {
+  @property({ type: Boolean }) led = false;
+
   readonly pinInfo: ElementPin[] = [
     ...TOP_ROW.map((name, i) => ({
       name,
@@ -168,6 +171,12 @@ export class PiPicoElement extends LitElement {
         viewBox="0 0 ${WIDTH} ${HEIGHT}"
         xmlns="http://www.w3.org/2000/svg"
       >
+        <defs>
+          <filter id="ledFilter" x="-1" y="-1" height="3" width="3">
+            <feGaussianBlur stdDeviation="2" />
+          </filter>
+        </defs>
+
         <!-- 보드 -->
         <rect width="${WIDTH}" height="${HEIGHT}" rx="3" fill="#008a37" />
 
@@ -220,8 +229,19 @@ export class PiPicoElement extends LitElement {
           <circle cx="45.4" cy="52.9" r="3.6" fill="#2b2b2b" />
         </g>
 
-        <!-- 보드 LED(GP25). 꺼진 상태로 고정한다 -->
-        <rect x="23" y="31" width="6" height="3.2" rx="0.5" fill="#cfd8c7" />
+        <!-- 보드 LED(GP25). 켜지면 빛을 먼저 번지게 그리고 그 위에 밝은 LED를 그린다 -->
+        ${
+          this.led &&
+          svg`<circle cx="26" cy="32.6" r="7" fill="#b8ff9e" filter="url(#ledFilter)" />`
+        }
+        <rect
+          x="23"
+          y="31"
+          width="6"
+          height="3.2"
+          rx="0.5"
+          fill="${this.led ? '#f2fff0' : '#cfd8c7'}"
+        />
 
         <!-- RP2040 칩 -->
         <rect
