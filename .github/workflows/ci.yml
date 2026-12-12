@@ -74,7 +74,7 @@ jobs:
     # 기준 이미지와 같은 폰트로 비교하기 위해 Playwright 공식 이미지에서 실행한다.
     # 태그는 pnpm-lock.yaml의 playwright 버전과 같아야 한다(scripts/test-visual-docker.mjs와 동일 규칙).
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --ipc=host
 
     steps:
