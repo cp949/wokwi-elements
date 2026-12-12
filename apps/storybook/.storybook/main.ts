@@ -5,7 +5,12 @@ import { mergeConfig } from 'vite';
 const src = fileURLToPath(new URL('../../../packages/wokwi-elements/src', import.meta.url));
 
 export default {
-  framework: '@storybook/web-components-vite',
+  framework: {
+    name: '@storybook/web-components-vite',
+    options: {
+      customElementsManifest: '../../../packages/wokwi-elements/dist/custom-elements.json',
+    },
+  },
   stories: ['../stories/**/*.stories.mdx', '../stories/**/*.stories.@(js|jsx|ts|tsx)'],
   addons: ['@storybook/addon-docs'],
   viteFinal: (config) =>
